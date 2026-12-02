@@ -1,10 +1,10 @@
 {
-  "version": "1.5.6",
-  "portableUrl": "https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/download/v1.5.6/AdskDoctor-v1.5.6-Portable.zip",
-  "sha256": "50E0C740E87F0FDEB9633ABE5835B56841DA733E94552C9775D8EE86FB868358",
-  "sha256Url": "https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/download/v1.5.6/SHA256SUMS.txt",
+  "version": "1.5.7",
+  "portableUrl": "https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/download/v1.5.7/AdskDoctor-v1.5.7-Portable.zip",
+  "sha256": "C98DE964F4EA7F6ADF70C2C68474B7DB0B77C24E0961BDBBCD1EB46DD92A6155",
+  "sha256Url": "https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/download/v1.5.7/SHA256SUMS.txt",
   "downloadPage": "https://adskdoctor.unlockdigital.online/#download",
-  "notes": "v1.5.6: Repair now checks and updates outdated ADLS (17.1.0.16893) and Identity Manager (1.21.1.5) via official Autodesk URLs and website/update.json component feed.",
+  "notes": "v1.5.7: Fast native curl.exe download with atomic .part staging in Repair.ps1 so large installers download at full speed without stalling.",
   "components": {
     "adls": {
       "version": "17.1.0.16893",
