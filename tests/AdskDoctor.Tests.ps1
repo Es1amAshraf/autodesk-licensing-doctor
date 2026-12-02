@@ -1416,4 +1416,11 @@ Describe 'Component update inside Repair' {
         $repair | Should -Match 'function Resolve-ComponentTargets'
         $repair | Should -Match 'autodesk\\\.\(com\|net\)'
     }
+
+    It 'uses native curl.exe with atomic .part staging for fast installer downloads' {
+        $repair = Get-Content -LiteralPath (Join-Path $script:Root 'Repair.ps1') -Raw
+        $repair | Should -Match 'function Invoke-FastDownload'
+        $repair | Should -Match 'System32\\curl\.exe'
+        $repair | Should -Match '\$OutPath \+ ''\.part'''
+    }
 }

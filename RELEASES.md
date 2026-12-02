@@ -1,5 +1,13 @@
 ﻿# UNLOCK DIGITAL - Autodesk Licensing Doctor - Releases
 
+## v1.5.7  (2026-12-02 13:47:25)
+
+Fast native curl.exe download with atomic .part staging in Repair.ps1 so large installers (like Identity Manager) download at full speed without stalling.
+
+- `AdskDoctor-v1.5.7-Project.zip`  -  0.47 MB  -  SHA256 `D40354EEBD758020D94C05C59C1E9AD77731749B1821EF343C3CC38E3126B70A`
+- `AdskDoctor-v1.5.7-Portable.zip`  -  0.44 MB  -  SHA256 `C98DE964F4EA7F6ADF70C2C68474B7DB0B77C24E0961BDBBCD1EB46DD92A6155`
+- `UNLOCK-DIGITAL-AdskDoctor-Setup-1.5.7.exe`  -  2.41 MB  -  SHA256 `89AE924796BC98F823F74F641B13AC8D6567BC45E18F74DE057CF28141D552F1`
+
 ## v1.5.6  (2026-11-26 01:24:08)
 
 Repair now checks and updates outdated ADLS (17.1.0.16893) and Identity Manager (1.21.1.5) via official Autodesk URLs and website/update.json component feed.

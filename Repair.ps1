@@ -613,13 +613,40 @@ function Select-InstallerFromArchive {
     return $pick[0].FullName
 }
 
+function Invoke-FastDownload {
+    param([string]$Url, [string]$OutPath)
+    $part = $OutPath + '.part'
+    if (Test-Path -LiteralPath $part) { Remove-Item -LiteralPath $part -Force -ErrorAction SilentlyContinue }
+    $curl = Join-Path $env:SystemRoot 'System32\curl.exe'
+    $ok = $false
+    try {
+        if (Test-Path -LiteralPath $curl) {
+            $errOut = & $curl --fail --location --silent --show-error --connect-timeout 30 --max-time 1200 --output $part $Url 2>&1
+            if ($LASTEXITCODE -eq 0 -and (Test-Path -LiteralPath $part)) {
+                $ok = $true
+            } else {
+                Remove-Item -LiteralPath $part -Force -ErrorAction SilentlyContinue
+            }
+        }
+        if (-not $ok) {
+            [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+            Invoke-WebRequest -Uri $Url -OutFile $part -UseBasicParsing -TimeoutSec 1200
+            $ok = Test-Path -LiteralPath $part
+        }
+        if (-not $ok) { throw 'download produced no file' }
+        Move-Item -LiteralPath $part -Destination $OutPath -Force
+    } catch {
+        Remove-Item -LiteralPath $part -Force -ErrorAction SilentlyContinue
+        throw
+    }
+}
+
 function Get-OfficialInstaller {
     param([string]$Label, [string]$Url, [string]$OutPath, [string]$SignerLike)
     try {
         if (-not (Test-Path -LiteralPath $OutPath)) {
             Info ("{0}: downloading the official installer..." -f $Label)
-            [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-            Invoke-WebRequest -Uri $Url -OutFile $OutPath -UseBasicParsing -TimeoutSec 1200
+            Invoke-FastDownload -Url $Url -OutPath $OutPath
         }
         $f = Get-Item -LiteralPath $OutPath
         Info ("{0}: {1} ({2:N1} MB)" -f $Label, $f.Name, ($f.Length / 1MB))
