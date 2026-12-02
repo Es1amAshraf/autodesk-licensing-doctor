@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>UNLOCK-DIGITAL-AdskDoctor</AssemblyName>
+    <RootNamespace>AdskDoctor.Wpf</RootNamespace>
+    <ApplicationIcon>..\..\AdskDoctor.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.5.9</Version>
+    <Company>UNLOCK DIGITAL</Company>
+    <Product>Autodesk Licensing Doctor</Product>
+    <Copyright>UNLOCK DIGITAL - Eng. Eslam Ashraf</Copyright>
+  </PropertyGroup>
+</Project>

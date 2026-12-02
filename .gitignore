@@ -1,6 +1,8 @@
 # ---- Build / release output ----------------------------------------------
 releases/
 dist/
+src/**/bin/
+src/**/obj/
 .wrangler/
 website/downloads/
 *.zip
