@@ -1072,15 +1072,20 @@ foreach ($n in 'BtnDiag','BtnBackup','BtnClean','BtnRepair','BtnUndo','BtnPurge'
     $buttons[$n] = $win.FindName($n)
 }
 
-# The version comes from the compiled exe, so a support request can name it.
-# Running the .ps1 directly (development) has no version to report, so keep
-# the release version instead of showing powershell.exe's Windows build.
-$script:appVersion = '1.5.5'
+# The version comes from the compiled exe (even when launched via Run-GUI.cmd
+# / powershell.exe), so a support request always shows the real build version.
+$script:appVersion = '1.5.9'
 try {
     $proc = [System.Diagnostics.Process]::GetCurrentProcess()
     if ($proc.ProcessName -notin @('powershell', 'pwsh')) {
         $fvi = $proc.MainModule.FileVersionInfo
         if ($fvi -and $fvi.FileVersion) { $script:appVersion = $fvi.FileVersion }
+    } else {
+        $sideExe = Join-Path $here 'UNLOCK-DIGITAL-AdskDoctor.exe'
+        if (Test-Path -LiteralPath $sideExe) {
+            $fvi = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($sideExe)
+            if ($fvi -and $fvi.FileVersion) { $script:appVersion = $fvi.FileVersion }
+        }
     }
 } catch {}
 
@@ -1562,7 +1567,7 @@ $buttons['BtnRepair'].Add_Click({
         $check    = Get-RepairCheck -RepairPath $repair
         $missing  = $check.Missing
         $outdated = $check.Outdated
-        $auto     = @('ADLS','AdSSO','Identity','WebView2')
+        $auto     = @('ADLS','AdSSO','Identity','WebView2','ODIS')
         $tokens   = @($missing -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
         $outTokens = @($outdated -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
         $needAuto   = @(($tokens + $outTokens) | Select-Object -Unique | Where-Object { $auto -contains $_ })

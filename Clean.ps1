@@ -495,7 +495,9 @@ foreach ($ir in $ifeoRoots) {
         if ($props -and ($props.PSObject.Properties.Name -contains 'Debugger')) { $dbg = [string]$props.Debugger }
         if (-not $dbg) { continue }
         $name = $k.PSChildName
-        if ($name -match 'adsk|autodesk|genuine|flexnet|flexlm|licens') {
+        $adskIfeoName = 'adsk|autodesk|genuine|flexnet|flexlm|licens|adsso|adp(clientservice|sdkutil)|aceventsync|acqmod'
+        $odisIfeoName = '^(ProcessManager|DownloadManager|install_manager|install_helper_tool|LogAnalyzer)\.exe$'
+        if (($name -match $adskIfeoName) -or (($name -match $odisIfeoName) -and ($dbg -match '^(?i)blocked$'))) {
             $ifeoFound = $true; $kp = $k.PSPath
             Step ("Remove execution blocker IFEO\{0} -> {1}" -f $name, $dbg) { Remove-Item -LiteralPath $kp -Recurse -Force }
         } elseif ($dbg -match '\\appdata\\|\\temp\\|\\users\\|\\downloads\\') {

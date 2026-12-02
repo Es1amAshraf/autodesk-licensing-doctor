@@ -1,5 +1,13 @@
 ﻿# UNLOCK DIGITAL - Autodesk Licensing Doctor - Releases
 
+## v1.5.9  (2026-12-02 14:59:34)
+
+Detect and clean ODIS/AdSSO/ADP IFEO Debugger=Blocked keys (ProcessManager.exe, DownloadManager.exe, install_manager.exe, install_helper_tool.exe, LogAnalyzer.exe), auto-detect and reinstall broken AdODIS (exit code 356) in Repair, and show real EXE version even when launched via Run-GUI.cmd.
+
+- `AdskDoctor-v1.5.9-Project.zip`  -  0.47 MB  -  SHA256 `A3118FEDD3E508DEC0CD5B61C36D0201EF3A0692F2DA6B200D476DA95BD3405D`
+- `AdskDoctor-v1.5.9-Portable.zip`  -  0.44 MB  -  SHA256 `30979CF3BF1C60203BEB9543B70C66DDC25F0604AC8FCAA76BA842E7B730DB54`
+- `UNLOCK-DIGITAL-AdskDoctor-Setup-1.5.9.exe`  -  2.41 MB  -  SHA256 `DAEAD052315EA796D1084B69AA736BA95CD6F4BE468E95E3FBE395C8DF394CC9`
+
 ## v1.5.8  (2026-12-02 14:16:34)
 
 Fix Invoke-Pkg parameter shadowing PowerShell automatic $args inside Step scriptblock, ensuring ADLS (--mode unattended --unattendedmodeui none), Identity Manager (-q), and WebView2 (/silent /install) receive their proper silent install flags.

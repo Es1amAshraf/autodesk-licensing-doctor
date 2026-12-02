@@ -1012,6 +1012,31 @@ foreach ($odis in @(
     }
 }
 
+$adOdisRoot = Join-Path $env:ProgramFiles 'Autodesk\AdODIS'
+$adOdisExe  = Join-Path $adOdisRoot 'V1\Installer.exe'
+if (Test-Path -LiteralPath $adOdisRoot) {
+    if (-not (Test-Path -LiteralPath $adOdisExe)) {
+        Add-Finding BAD 'ODIS' 'Autodesk ODIS (AdODIS) folder exists but Installer.exe is missing' 'Run Repair to reinstall official AdODIS'
+    } else {
+        $osig = Get-AuthenticodeSignature -LiteralPath $adOdisExe -ErrorAction SilentlyContinue
+        $oSigned = $osig -and $osig.Status -eq 'Valid' -and $osig.SignerCertificate -and ($osig.SignerCertificate.Subject -match 'Autodesk')
+        if ($oSigned) {
+            Add-Finding OK 'ODIS' ("Autodesk ODIS (AdODIS) present and signed: {0}" -f $adOdisExe)
+        } else {
+            Add-Finding BAD 'ODIS' 'Autodesk ODIS (AdODIS) signature check failed' 'Run Repair to reinstall official AdODIS'
+        }
+    }
+}
+$odisSetupLog = Join-Path $env:LOCALAPPDATA 'Autodesk\ODIS\Setup.log'
+if (Test-Path -LiteralPath $odisSetupLog) {
+    $odisTail = @(Get-Content -LiteralPath $odisSetupLog -Tail 30 -ErrorAction SilentlyContinue) -join "`n"
+    if ($odisTail -match 'Bootstrap exit code:\s*356|process completed with non-zero exit code:\s*356|BS_ERROR_502') {
+        Add-Finding BAD 'ODIS' 'Recent Autodesk Setup failed with ODIS exit code 356 (BS_ERROR_502)' 'Run Repair to reinstall official AdODIS'
+    } elseif ($odisTail -match 'Bootstrap exit code:\s*2|process completed with non-zero exit code:\s*2') {
+        Add-Finding WARN 'ODIS' 'Recent Autodesk Setup exited with code 2 (often IFEO Debugger block on ProcessManager.exe)' 'Run Clean to remove IFEO blocks, then retry setup'
+    }
+}
+
 # Defender Controlled Folder Access blocks installers
 try {
     $mp = Get-MpPreference -ErrorAction Stop
@@ -1228,7 +1253,9 @@ foreach ($ifeoRoot in $ifeoRoots) {
         $props = Get-ItemProperty -LiteralPath $k.PSPath -ErrorAction SilentlyContinue
         if ($props -and ($props.PSObject.Properties.Name -contains 'Debugger')) { $dbg = [string]$props.Debugger }
         if (-not $dbg) { continue }
-        $autodeskish = $k.PSChildName -match 'adsk|autodesk|genuine|flexnet|flexlm|licens'
+        $adskIfeoName = 'adsk|autodesk|genuine|flexnet|flexlm|licens|adsso|adp(clientservice|sdkutil)|aceventsync|acqmod'
+        $odisIfeoName = '^(ProcessManager|DownloadManager|install_manager|install_helper_tool|LogAnalyzer)\.exe$'
+        $autodeskish = ($k.PSChildName -match $adskIfeoName) -or (($k.PSChildName -match $odisIfeoName) -and ($dbg -match '^(?i)blocked$'))
         $suspicious  = Get-PathSuspicion $dbg
         if ($autodeskish -or $suspicious) {
             $sev = if ($autodeskish) { 'BAD' } else { 'WARN' }

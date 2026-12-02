@@ -591,7 +591,7 @@ Describe 'Field-gap guards' {
         # the confirmation, so the GUI passes -AllowDownload by itself for every
         # component that has an official vendor download (v1.5.2).
         $gui    | Should -Not -Match 'ChkFetch'
-        $gui    | Should -Match '\$auto\s*=\s*@\(''ADLS'',''AdSSO'',''Identity'',''WebView2''\)'
+        $gui    | Should -Match '\$auto\s*=\s*@\(''ADLS'',''AdSSO'',''Identity'',''WebView2'',''ODIS''\)'
         $gui    | Should -Match '\$needManual'
         $gui    | Should -Match '\$needAuto\.Count -gt 0'
         $gui    | Should -Match "'-AllowDownload'"
@@ -737,7 +737,7 @@ Describe 'v1.5.2 licensing repair (IBRAHIM case)' {
 
     It 'asks for a folder only when the component check itself fails' {
         $script:GuiSrc | Should -Not -Match "missing -match 'ADLS\|WebView2'"
-        $script:GuiSrc | Should -Match '\$auto\s*=\s*@\(''ADLS'',''AdSSO'',''Identity'',''WebView2''\)'
+        $script:GuiSrc | Should -Match '\$auto\s*=\s*@\(''ADLS'',''AdSSO'',''Identity'',''WebView2'',''ODIS''\)'
         $script:GuiSrc | Should -Match '\$needManual\s*=\s*@\('
         $script:GuiSrc | Should -Match '\$needAuto\.Count -gt 0'
     }
@@ -1429,5 +1429,31 @@ Describe 'Component update inside Repair' {
         $block = [regex]::Match($repair, '(?s)function Invoke-Pkg \{(.*?)\r?\n\}').Groups[1].Value
         $block | Should -Not -Match '\[string\]\$Args\b'
         $block | Should -Match '\[string\]\$InstallerArgs\b'
+    }
+
+    It 'detects and cleans ODIS/AdSSO/ADP IFEO Debugger=Blocked keys' {
+        $diag  = Get-Content -LiteralPath (Join-Path $script:Root 'AdskDoctor.ps1') -Raw
+        $clean = Get-Content -LiteralPath (Join-Path $script:Root 'Clean.ps1') -Raw
+        foreach ($src in @($diag, $clean)) {
+            $src | Should -Match 'ProcessManager'
+            $src | Should -Match 'DownloadManager'
+            $src | Should -Match 'install_manager'
+            $src | Should -Match 'install_helper_tool'
+            $src | Should -Match 'LogAnalyzer'
+            $src | Should -Match 'adsso'
+        }
+    }
+
+    It 'detects broken AdODIS or exit code 356 and repairs it cleanly' {
+        $diag   = Get-Content -LiteralPath (Join-Path $script:Root 'AdskDoctor.ps1') -Raw
+        $repair = Get-Content -LiteralPath (Join-Path $script:Root 'Repair.ps1') -Raw
+        $gui    = Get-Content -LiteralPath (Join-Path $script:Root 'AdskDoctor-GUI.ps1') -Raw
+
+        $diag   | Should -Match 'Bootstrap exit code:\\s\*356'
+        $repair | Should -Match 'AdODIS-installer\.exe'
+        $repair | Should -Match 'RemoveODIS\.exe'
+        $repair | Should -Match "\`$missingNames \+= 'ODIS'"
+        $gui    | Should -Match "'ODIS'"
+        $gui    | Should -Match 'UNLOCK-DIGITAL-AdskDoctor\.exe'
     }
 }

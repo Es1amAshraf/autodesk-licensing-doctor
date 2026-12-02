@@ -64,6 +64,7 @@ param(
     [string]$IdentityInstaller,
     [string]$GenuineInstaller,
     [string]$WebView2Installer,
+    [string]$OdisInstaller,
     [string]$SilentArgs = '/S',
     [switch]$SkipReset,
     [switch]$SkipConnectivity,
@@ -413,6 +414,7 @@ $script:TargetAdlsVersion = [version]'17.1.0.16893'
 $script:TargetIdmVersion  = [version]'1.21.1.5'
 $script:TargetAdlsUrl     = 'https://damassets.autodesk.net/content/dam/autodesk/www/files/AdskLicensingInstaller-win-17.1.0.16893.zip'
 $script:TargetIdmUrl      = 'https://up1.autodesk.com/Windows/1.21.1.5/AdskIdentityManager-UCT-Installer.exe'
+$script:TargetOdisUrl     = 'https://emsfs.autodesk.com/utility/odis/1/installer/latest/AdODIS-installer.exe'
 
 function Resolve-ComponentTargets {
     param([string]$ManifestUrl = 'https://adskdoctor.unlockdigital.online/update.json')
@@ -457,6 +459,19 @@ $genuineOk    = [bool](@(
     (Join-Path ${env:ProgramFiles(x86)} 'Autodesk\Genuine Service\GenuineService.exe')
 ) | Where-Object { Test-Path -LiteralPath $_ })
 $wv2Ok        = Test-WebView2
+$odisRoot     = Join-Path $env:ProgramFiles 'Autodesk\AdODIS'
+$odisExe      = Join-Path $odisRoot 'V1\Installer.exe'
+$odisPresent  = Test-Path -LiteralPath $odisExe
+$odisSigned   = if ($odisPresent) { Test-AutodeskSigned -Path $odisExe } else { $false }
+$odisSetupLog = Join-Path $env:LOCALAPPDATA 'Autodesk\ODIS\Setup.log'
+$odisExit356  = $false
+if (Test-Path -LiteralPath $odisSetupLog) {
+    $odisTail = @(Get-Content -LiteralPath $odisSetupLog -Tail 30 -ErrorAction SilentlyContinue) -join "`n"
+    if ($odisTail -match 'Bootstrap exit code:\s*356|process completed with non-zero exit code:\s*356|BS_ERROR_502') {
+        $odisExit356 = $true
+    }
+}
+$odisNeedsRepair = [bool](((Test-Path -LiteralPath $odisRoot) -and (-not $odisPresent -or -not $odisSigned)) -or $odisExit356)
 
 Info ("ADLS      : {0}" -f $(if ($adlsOk) { 'installed' } else { 'MISSING or broken' }))
 if ($stack.Newest) { Info ("            newest usable build: {0}" -f $stack.Newest.Name) }
@@ -470,6 +485,7 @@ if ($idmOk -and $idmVer) {
 }
 Info ("Genuine   : {0}" -f $(if ($genuineOk) { 'present' } else { 'MISSING' }))
 Info ("WebView2  : {0}" -f $(if ($wv2Ok) { 'present' } else { 'MISSING' }))
+Info ("AdODIS    : {0}" -f $(if ($odisNeedsRepair) { 'BROKEN (reinstall needed)' } elseif ($odisPresent) { 'present' } else { 'not installed' }))
 
 # -CheckOnly: report what is missing and exit before anything is touched or
 # searched. The GUI runs this first so a machine that has everything is never
@@ -483,6 +499,7 @@ if ($CheckOnly) {
     if (-not $adssOk)    { $missingNames += 'AdSSO' }
     if (-not $idmOk)     { $missingNames += 'Identity' }
     if (-not $wv2Ok)     { $missingNames += 'WebView2' }
+    if ($odisNeedsRepair){ $missingNames += 'ODIS' }
     $outdatedNames = @()
     if ($adlsUpdateNeeded) { $outdatedNames += 'ADLS' }
     if ($idmUpdateNeeded)  { $outdatedNames += 'Identity' }
@@ -537,7 +554,7 @@ if ($SkipReset) {
 Section 'Official components'
 
 # auto-detect in -InstallerDir (for a component that is missing or outdated)
-$allUpToDate = ($adlsOk -and -not $adlsUpdateNeeded -and $adssOk -and $idmOk -and -not $idmUpdateNeeded -and $genuineOk -and $wv2Ok)
+$allUpToDate = ($adlsOk -and -not $adlsUpdateNeeded -and $adssOk -and $idmOk -and -not $idmUpdateNeeded -and $genuineOk -and $wv2Ok -and -not $odisNeedsRepair)
 if ((-not $allUpToDate) -and $InstallerDir -and (Test-Path -LiteralPath $InstallerDir)) {
     # Get-ChildItem ignores a name -Include filter when the path comes from
     # -LiteralPath, which would let any file in this folder match the name
@@ -550,6 +567,7 @@ if ((-not $allUpToDate) -and $InstallerDir -and (Test-Path -LiteralPath $Install
     if (-not $IdentityInstaller) { $IdentityInstaller = ($files | Where-Object { $_.Name -match 'Identity|AdskIdentityManager|IDSDK' }  | Select-Object -First 1).FullName }
     if (-not $GenuineInstaller)  { $GenuineInstaller  = ($files | Where-Object { $_.Name -match 'Genuine' }                            | Select-Object -First 1).FullName }
     if (-not $WebView2Installer) { $WebView2Installer = ($files | Where-Object { $_.Name -match 'WebView2|WebView' }                   | Select-Object -First 1).FullName }
+    if (-not $OdisInstaller)     { $OdisInstaller     = ($files | Where-Object { $_.Name -match 'AdODIS|ODIS' }                        | Select-Object -First 1).FullName }
 }
 
 # A product's own install image carries the exact component builds it needs, so
@@ -689,6 +707,9 @@ if ($Apply -and $AllowDownload) {
     if (-not $wv2Ok -and -not $WebView2Installer) {
         $WebView2Installer = Get-OfficialInstaller -Label 'WebView2' -Url 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutPath (Join-Path $dlRoot 'MicrosoftEdgeWebview2Setup.exe') -SignerLike 'Microsoft'
     }
+    if ($odisNeedsRepair -and -not $OdisInstaller) {
+        $OdisInstaller = Get-OfficialInstaller -Label 'AdODIS' -Url $script:TargetOdisUrl -OutPath (Join-Path $dlRoot 'AdODIS-installer.exe') -SignerLike 'Autodesk'
+    }
 }
 
 # Where an official component comes from. This script installs only what it is
@@ -761,6 +782,32 @@ Invoke-Pkg -Label 'Genuine'          -Path $GenuineInstaller  -InstallerArgs $Si
 # both accept /silent /install
 Invoke-Pkg -Label 'WebView2'         -Path $WebView2Installer -InstallerArgs '/silent /install' -Present $wv2Ok
 
+if ($odisNeedsRepair) {
+    if ($Apply -and $OdisInstaller -and (Test-Path -LiteralPath $OdisInstaller)) {
+        Step 'Remove broken AdODIS before reinstalling' {
+            Get-Process -Name 'Installer','AdODIS-installer','RemoveODIS','AdskAccessServiceHost' -ErrorAction SilentlyContinue |
+                Stop-Process -Force -ErrorAction SilentlyContinue
+            $rmOdis = Join-Path $odisRoot 'V1\Setup\RemoveODIS.exe'
+            if (Test-Path -LiteralPath $rmOdis) {
+                $rp = Start-Process -FilePath $rmOdis -ArgumentList '--mode unattended' -PassThru
+                if (-not $rp.WaitForExit(180000)) { try { $rp.Kill() } catch { } }
+            }
+            foreach ($od in @($odisRoot, (Join-Path $env:ProgramData 'Autodesk\ODIS'))) {
+                if (Test-Path -LiteralPath $od) { Remove-Item -LiteralPath $od -Recurse -Force -ErrorAction SilentlyContinue }
+            }
+        }
+    }
+    Invoke-Pkg -Label 'AdODIS' -Path $OdisInstaller -InstallerArgs '--mode unattended' -Present $false
+    if ($Apply -and (Test-Path -LiteralPath $odisExe) -and (Test-Path -LiteralPath $odisSetupLog)) {
+        try {
+            $bak = "$odisSetupLog.bak-" + (Get-Date -Format 'yyyyMMdd-HHmmss')
+            Move-Item -LiteralPath $odisSetupLog -Destination $bak -Force -ErrorAction SilentlyContinue
+        } catch { }
+    }
+} else {
+    Info 'AdODIS: healthy or not needed - install skipped'
+}
+
 # A component that is absent and has no installer never gets invented here: say
 # where the official one comes from instead.
 if (-not $adlsOk -and -not $AdlsInstaller) { Show-ComponentSources 'AdskLicensing (ADLS)' }
@@ -769,6 +816,7 @@ if (-not $adssOk -and -not $AdSsoInstaller) { Show-ComponentSources 'Autodesk Si
 if (-not $idmOk -and -not $IdentityInstaller) { Show-ComponentSources 'Autodesk Identity Manager (2024+ products)' }
 elseif ($idmUpdateNeeded -and -not $IdentityInstaller) { Info ("Identity Manager: update available ({0} -> {1}); pass -AllowDownload or supply an installer to update" -f $idmVer, $script:TargetIdmVersion) }
 if (-not $wv2Ok -and -not $WebView2Installer) { Show-ComponentSources 'Microsoft Edge WebView2 (the sign-in window)' }
+if ($odisNeedsRepair -and -not $OdisInstaller) { Info ("AdODIS: broken or exit code 356 detected; pass -AllowDownload or supply AdODIS-installer.exe ({0})" -f $script:TargetOdisUrl) }
 if (-not $genuineOk -and -not $GenuineInstaller) { Show-ComponentSources 'Autodesk Genuine Service' }
 
 # report what is installed
