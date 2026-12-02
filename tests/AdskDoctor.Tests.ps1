@@ -1407,7 +1407,7 @@ Describe 'Component update inside Repair' {
 
     It 'website/update.json declares valid official component feed entries and Repair validates Autodesk hosts' {
         $mf = Get-Content -LiteralPath (Join-Path $script:Root 'website\update.json') -Raw | ConvertFrom-Json
-        $mf.components.adls.version | Should -Be '17.1.0.16893'
+        ([version]$mf.components.adls.version -ge [version]'17.1.0.16893') | Should -BeTrue
         $mf.components.adls.url | Should -Match '^https://([a-z0-9-]+\.)*autodesk\.(com|net)/'
         $mf.components.identityManager.version | Should -Be '1.21.1.5'
         $mf.components.identityManager.url | Should -Match '^https://([a-z0-9-]+\.)*autodesk\.(com|net)/'
@@ -1470,5 +1470,12 @@ Describe 'Component update inside Repair' {
         $build = Get-Content -LiteralPath (Join-Path $script:Root 'Build-Release.ps1') -Raw
         $build | Should -Match 'AdskDoctor\.Wpf\.csproj'
         $build | Should -Match 'AdskDoctor-v\$Version-Wpf\.zip'
+    }
+
+    It 'weekly component updater workflow validates Autodesk host before updating website/update.json' {
+        $wf = Get-Content -LiteralPath (Join-Path $script:Root '.github\workflows\update-components.yml') -Raw
+        $wf | Should -Match 'winget-pkgs'
+        $wf | Should -Match 'autodesk\\\.\(com\|net\)'
+        $wf | Should -Match 'website/update\.json'
     }
 }

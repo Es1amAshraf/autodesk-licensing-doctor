@@ -1,0 +1,71 @@
+name: Update Autodesk Component Manifest
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  check-components:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check winget-pkgs for newer ADLS
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $headers = @{
+            'User-Agent'    = 'AdskDoctor-Component-Updater'
+            'Authorization' = "Bearer $env:GH_TOKEN"
+          }
+          $manifestPath = 'website/update.json'
+          $doc = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+          $curVer = [version]$doc.components.adls.version
+
+          $dirs = Invoke-RestMethod -Uri 'https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/a/Autodesk/LicensingService' -Headers $headers
+          $versions = @($dirs | Where-Object { $_.type -eq 'dir' -and $_.name -match '^\d+\.\d+\.\d+\.\d+$' } |
+                        ForEach-Object { [version]$_.name } | Sort-Object)
+          if ($versions.Count -eq 0) { Write-Host 'No versions found'; exit 0 }
+          $latest = $versions[-1]
+          Write-Host "Current ADLS: $curVer | Latest in winget-pkgs: $latest"
+          if ($latest -le $curVer) { Write-Host 'Already up to date.'; exit 0 }
+
+          $files = Invoke-RestMethod -Uri "https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/a/Autodesk/LicensingService/$latest" -Headers $headers
+          $inst = $files | Where-Object { $_.name -match '\.installer\.yaml$' } | Select-Object -First 1
+          if (-not $inst) { throw "Installer YAML not found for $latest" }
+
+          $rawHeaders = $headers.Clone()
+          $rawHeaders['Accept'] = 'application/vnd.github.raw+json'
+          $yaml = Invoke-RestMethod -Uri $inst.url -Headers $rawHeaders
+          if ($yaml -notmatch 'InstallerUrl:\s*(https://\S+)') { throw 'InstallerUrl not found in YAML' }
+          $url = $Matches[1].Trim()
+          if ($url -notmatch '^https://([a-z0-9-]+\.)*autodesk\.(com|net)/') {
+            throw "Rejected non-Autodesk URL: $url"
+          }
+
+          $head = Invoke-WebRequest -Uri $url -Method Head -UseBasicParsing -TimeoutSec 20
+          if ($head.StatusCode -ne 200) { throw "HEAD check failed with status $($head.StatusCode)" }
+
+          $doc.components.adls.version = $latest.ToString()
+          $doc.components.adls.url     = $url
+          $json = ($doc | ConvertTo-Json -Depth 6) + "`n"
+          [System.IO.File]::WriteAllText((Resolve-Path $manifestPath).Path, $json, (New-Object System.Text.UTF8Encoding($false)))
+          Write-Host "Updated website/update.json to ADLS $latest"
+
+      - name: Commit and push if updated
+        run: |
+          if git diff --quiet website/update.json; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add website/update.json
+          git commit -m "chore(manifest): update ADLS component version in website/update.json"
+          git push

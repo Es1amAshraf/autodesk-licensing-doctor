@@ -7,8 +7,8 @@
   "notes": "v1.5.9: Detect/clean ODIS/AdSSO/ADP IFEO blocks, auto-repair broken AdODIS (exit code 356), and show real EXE version via Run-GUI.cmd.",
   "components": {
     "adls": {
-      "version": "17.1.0.16893",
-      "url": "https://damassets.autodesk.net/content/dam/autodesk/www/files/AdskLicensingInstaller-win-17.1.0.16893.zip"
+      "version": "17.2.0.17154",
+      "url": "https://damassets.autodesk.net/content/dam/autodesk/www/files/AdskLicensingInstaller-win-17.2.0.17154.zip"
     },
     "identityManager": {
       "version": "1.21.1.5",
