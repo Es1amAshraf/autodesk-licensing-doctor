@@ -19,9 +19,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Deploy to Cloudflare Pages
+      - name: Deploy to Cloudflare Pages (adskdoctor-site)
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: '041057a62b4ff9cd3d45024591ae8d4a'
           command: pages deploy website --project-name=adskdoctor-site --branch=main
+
+      - name: Deploy to Cloudflare Pages (adskdoctor-updates)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: '041057a62b4ff9cd3d45024591ae8d4a'
+          command: pages deploy website --project-name=adskdoctor-updates --branch=main
