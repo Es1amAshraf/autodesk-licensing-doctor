@@ -1456,4 +1456,13 @@ Describe 'Component update inside Repair' {
         $gui    | Should -Match "'ODIS'"
         $gui    | Should -Match 'UNLOCK-DIGITAL-AdskDoctor\.exe'
     }
+
+    It 'verifies AdSSO Authenticode signature in Test-AdssO and falls back to Run-GUI.cmd in Update.ps1' {
+        $repair = Get-Content -LiteralPath (Join-Path $script:Root 'Repair.ps1') -Raw
+        $block  = [regex]::Match($repair, '(?s)function Test-AdssO \{(.*?)\r?\n\}').Groups[1].Value
+        $block  | Should -Match 'Test-AutodeskSigned'
+
+        $upd = Get-Content -LiteralPath (Join-Path $script:Root 'Update.ps1') -Raw
+        $upd | Should -Match 'Run-GUI\.cmd'
+    }
 }

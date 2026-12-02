@@ -323,8 +323,14 @@ function Test-AdssO {
         (Join-Path $env:ProgramFiles 'Autodesk\Autodesk AdSSO'),
         (Join-Path ${env:ProgramFiles(x86)} 'Autodesk\Autodesk AdSSO'),
         (Join-Path $CommonFiles 'AdSSO'))) {
-        foreach ($leaf in @('AdSSO.exe','AdSSOClient.dll','AdpClientService.exe')) {
-            if (Test-Path -LiteralPath (Join-Path $base $leaf)) { return $true }
+        $adssoExe = Join-Path $base 'AdSSO.exe'
+        if (Test-Path -LiteralPath $adssoExe) {
+            if (Test-AutodeskSigned -Path $adssoExe) { return $true }
+            continue
+        }
+        foreach ($leaf in @('AdSSOClient.dll','AdpClientService.exe')) {
+            $cand = Join-Path $base $leaf
+            if ((Test-Path -LiteralPath $cand) -and (Test-AutodeskSigned -Path $cand)) { return $true }
         }
     }
     # 2020-2023 products sign in through the standalone AdSSO component even

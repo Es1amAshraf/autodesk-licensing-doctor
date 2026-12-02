@@ -477,10 +477,15 @@ foreach ($f in @(Get-ChildItem -LiteralPath $StagingDir -Recurse -File -Force)) 
 Log ('copied ' + $ok + ' file(s), failed ' + $failed)
 
 $exe = Join-Path $TargetDir $ExeName
+$runCmd = Join-Path $TargetDir 'Run-GUI.cmd'
+$launched = $false
 if (Test-Path -LiteralPath $exe) {
-    try { Start-Process -FilePath $exe; Log 'relaunched the app' } catch { Log ('relaunch failed: ' + $_.Exception.Message) }
+    try { Start-Process -FilePath $exe -ErrorAction Stop; $launched = $true; Log 'relaunched the app' } catch { Log ('exe relaunch failed: ' + $_.Exception.Message) }
 } else {
     Log 'target exe missing after copy'
+}
+if (-not $launched -and (Test-Path -LiteralPath $runCmd)) {
+    try { Start-Process -FilePath $runCmd -ErrorAction Stop; $launched = $true; Log 'relaunched via Run-GUI.cmd' } catch { Log ('Run-GUI.cmd relaunch failed: ' + $_.Exception.Message) }
 }
 Log 'apply-update finished'
 '@
