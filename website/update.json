@@ -1,10 +1,10 @@
 {
-  "version": "1.5.8",
-  "portableUrl": "https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/download/v1.5.8/AdskDoctor-v1.5.8-Portable.zip",
-  "sha256": "E4F2C4006DEFD33A42A4E5D867853873BF0882A4F9401F76B95F931B90A0B94F",
-  "sha256Url": "https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/download/v1.5.8/SHA256SUMS.txt",
+  "version": "1.5.9",
+  "portableUrl": "https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/download/v1.5.9/AdskDoctor-v1.5.9-Portable.zip",
+  "sha256": "30979CF3BF1C60203BEB9543B70C66DDC25F0604AC8FCAA76BA842E7B730DB54",
+  "sha256Url": "https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/download/v1.5.9/SHA256SUMS.txt",
   "downloadPage": "https://adskdoctor.unlockdigital.online/#download",
-  "notes": "v1.5.8: Fix Invoke-Pkg silent installer flags bug so ADLS, Identity Manager, and WebView2 install cleanly without /S errors.",
+  "notes": "v1.5.9: Detect/clean ODIS/AdSSO/ADP IFEO blocks, auto-repair broken AdODIS (exit code 356), and show real EXE version via Run-GUI.cmd.",
   "components": {
     "adls": {
       "version": "17.1.0.16893",
