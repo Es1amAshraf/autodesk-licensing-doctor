@@ -23,21 +23,21 @@ Windows 10 / 11 · GUI in **Arabic + English** · no installation required.
 
 | What | Link |
 |------|------|
-| **Installer (recommended)** — `UNLOCK-DIGITAL-AdskDoctor-Setup-1.5.5.exe` (2.41 MB) | [GitHub release](https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/tag/v1.5.5) · local: `releases\v1.5.5\` · live: <https://adskdoctor.unlockdigital.online/#download> |
-| Portable `.zip` (no install) and full source | [releases page](https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/latest) · local: `releases\v1.5.5\` |
+| **Installer (recommended)** — `UNLOCK-DIGITAL-AdskDoctor-Setup-1.5.9.exe` (2.41 MB) | [GitHub release](https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/tag/v1.5.9) · local: `releases\v1.5.9\` · live: <https://adskdoctor.unlockdigital.online/#download> |
+| Portable `.zip` (no install) and full source | [releases page](https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/latest) · local: `releases\v1.5.9\` |
 | Always the newest release | <https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/latest> |
 
-SHA256 of the local v1.5.5 files (also in `releases\v1.5.5\SHA256SUMS.txt`):
+SHA256 of the local v1.5.9 files (also in `releases\v1.5.9\SHA256SUMS.txt`):
 
 ```text
-C8E92CA60AC024C28B3F6D14725FC57450759138D8DAEFEA0BED5D593541B0A3  AdskDoctor-v1.5.5-Project.zip
-EB45A0C16E496A9DC3D15B99B7AE0651B1F9B7AD292829007B4A8099C49A7A20  AdskDoctor-v1.5.5-Portable.zip
-29B65D6D63A9175D5E2BAE72E86C8639D7B4D0D4FF5DCB77936199AFD0A9B2FF  UNLOCK-DIGITAL-AdskDoctor-Setup-1.5.5.exe
+A3118FEDD3E508DEC0CD5B61C36D0201EF3A0692F2DA6B200D476DA95BD3405D  AdskDoctor-v1.5.9-Project.zip
+30979CF3BF1C60203BEB9543B70C66DDC25F0604AC8FCAA76BA842E7B730DB54  AdskDoctor-v1.5.9-Portable.zip
+DAEAD052315EA796D1084B69AA736BA95CD6F4BE468E95E3FBE395C8DF394CC9  UNLOCK-DIGITAL-AdskDoctor-Setup-1.5.9.exe
 ```
 
 See [Verify your download](#verify-your-download).
 
-> **Security hardening on `main` (post-v1.5.5):** `Backup.ps1`, `Repair.ps1`, `Purge.ps1`, `Update.ps1`, `AdskDoctor-GUI.ps1`, and the `Run-*.cmd` launchers include tightened `%ProgramData%` ACL protections (mitigating local privilege escalation), Zip Slip path-traversal validation before extraction, `UNDO.ps1` integrity verification, and Cloudflare Pages CSP headers for [adskdoctor.unlockdigital.online](https://adskdoctor.unlockdigital.online) (`website/update.json`).
+> **Latest on `main` (v1.5.9+):** Repair now updates outdated `ADLS` and `Identity Manager` via `website/update.json` (auto-updated weekly from `winget-pkgs`, currently ADLS `17.2.0.17154`), uses native `curl.exe` with atomic `.part` downloads, detects/cleans ODIS & `AdSSO` `IFEO` blocks, auto-repairs broken `AdODIS` (`exit code 356`), and includes an optional lightweight **.NET 8 WPF** desktop UI in `src/AdskDoctor.Wpf/` alongside the PowerShell GUI (`Run-GUI.cmd`).
 
 The installer adds a desktop shortcut and an uninstaller, and carries the
 Fix Shield product mark. See [Quick start](#quick-start) below.
