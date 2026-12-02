@@ -1,5 +1,13 @@
 ﻿# UNLOCK DIGITAL - Autodesk Licensing Doctor - Releases
 
+## v1.5.8  (2026-12-02 14:16:34)
+
+Fix Invoke-Pkg parameter shadowing PowerShell automatic $args inside Step scriptblock, ensuring ADLS (--mode unattended --unattendedmodeui none), Identity Manager (-q), and WebView2 (/silent /install) receive their proper silent install flags.
+
+- `AdskDoctor-v1.5.8-Project.zip`  -  0.47 MB  -  SHA256 `FF5776E119E5A8A81DB8618576D2DA3246A10ABE21D959506EAA8463139A160B`
+- `AdskDoctor-v1.5.8-Portable.zip`  -  0.44 MB  -  SHA256 `E4F2C4006DEFD33A42A4E5D867853873BF0882A4F9401F76B95F931B90A0B94F`
+- `UNLOCK-DIGITAL-AdskDoctor-Setup-1.5.8.exe`  -  2.41 MB  -  SHA256 `1C8C8C0DEE5C9643C76FF09EBDE071B4E51D751F5939BF5F087525E60D745407`
+
 ## v1.5.7  (2026-12-02 13:47:25)
 
 Fast native curl.exe download with atomic .part staging in Repair.ps1 so large installers (like Identity Manager) download at full speed without stalling.

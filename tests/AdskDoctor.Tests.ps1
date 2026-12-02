@@ -1423,4 +1423,11 @@ Describe 'Component update inside Repair' {
         $repair | Should -Match 'System32\\curl\.exe'
         $repair | Should -Match '\$OutPath \+ ''\.part'''
     }
+
+    It 'Invoke-Pkg does not shadow PowerShell automatic $args inside Step scriptblock' {
+        $repair = Get-Content -LiteralPath (Join-Path $script:Root 'Repair.ps1') -Raw
+        $block = [regex]::Match($repair, '(?s)function Invoke-Pkg \{(.*?)\r?\n\}').Groups[1].Value
+        $block | Should -Not -Match '\[string\]\$Args\b'
+        $block | Should -Match '\[string\]\$InstallerArgs\b'
+    }
 }

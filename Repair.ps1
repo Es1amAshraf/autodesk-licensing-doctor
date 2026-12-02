@@ -715,7 +715,7 @@ function Show-ComponentSources {
 # bootstrapper stayed alive forever in the background and held the whole step):
 # the wait has a ceiling and an installer that does not exit gets killed.
 function Invoke-Pkg {
-    param([string]$Label,[string]$Path,[string]$Args,[bool]$Present)
+    param([string]$Label,[string]$Path,[string]$InstallerArgs,[bool]$Present)
     if ($Present) {
         Info ("{0}: already present - install skipped" -f $Label)
         return
@@ -736,7 +736,7 @@ function Invoke-Pkg {
         if ($Path -match '\.msi$') {
             $p = Start-Process msiexec.exe -ArgumentList @('/i', "`"$Path`"", '/qn', '/norestart') -PassThru
         } else {
-            $argList = if ($Args) { $Args.Split(' ') } else { @('/S') }
+            $argList = if ($InstallerArgs) { $InstallerArgs.Split(' ') } else { @('/S') }
             $p = Start-Process -FilePath $Path -ArgumentList $argList -PassThru
         }
         if (-not $p.WaitForExit($script:InstallTimeoutMin * 60 * 1000)) {
@@ -753,13 +753,13 @@ function Invoke-Pkg {
 # switch). An explicit -SilentArgs still wins.
 $adlsArgs = if ($PSBoundParameters.ContainsKey('SilentArgs')) { $SilentArgs } else { '--mode unattended --unattendedmodeui none' }
 $idmArgs  = if ($IdentityInstaller -match 'UCT') { '-q' } else { '--mode unattended --unattendedmodeui none' }
-Invoke-Pkg -Label 'ADLS'             -Path $AdlsInstaller     -Args $adlsArgs  -Present ($adlsOk -and -not $adlsUpdateNeeded)
-Invoke-Pkg -Label 'AdSSO'            -Path $AdSsoInstaller    -Args $SilentArgs -Present $adssOk
-Invoke-Pkg -Label 'Identity Manager' -Path $IdentityInstaller -Args $idmArgs   -Present ($idmOk -and -not $idmUpdateNeeded)
-Invoke-Pkg -Label 'Genuine'          -Path $GenuineInstaller  -Args $SilentArgs -Present $genuineOk
+Invoke-Pkg -Label 'ADLS'             -Path $AdlsInstaller     -InstallerArgs $adlsArgs  -Present ($adlsOk -and -not $adlsUpdateNeeded)
+Invoke-Pkg -Label 'AdSSO'            -Path $AdSsoInstaller    -InstallerArgs $SilentArgs -Present $adssOk
+Invoke-Pkg -Label 'Identity Manager' -Path $IdentityInstaller -InstallerArgs $idmArgs   -Present ($idmOk -and -not $idmUpdateNeeded)
+Invoke-Pkg -Label 'Genuine'          -Path $GenuineInstaller  -InstallerArgs $SilentArgs -Present $genuineOk
 # the WebView2 installers (Evergreen bootstrapper and the standalone package)
 # both accept /silent /install
-Invoke-Pkg -Label 'WebView2'         -Path $WebView2Installer -Args '/silent /install' -Present $wv2Ok
+Invoke-Pkg -Label 'WebView2'         -Path $WebView2Installer -InstallerArgs '/silent /install' -Present $wv2Ok
 
 # A component that is absent and has no installer never gets invented here: say
 # where the official one comes from instead.
