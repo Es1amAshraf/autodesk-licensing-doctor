@@ -1465,4 +1465,10 @@ Describe 'Component update inside Repair' {
         $upd = Get-Content -LiteralPath (Join-Path $script:Root 'Update.ps1') -Raw
         $upd | Should -Match 'Run-GUI\.cmd'
     }
+
+    It 'Build-Release.ps1 publishes lightweight C# WPF artifact when dotnet SDK is present' {
+        $build = Get-Content -LiteralPath (Join-Path $script:Root 'Build-Release.ps1') -Raw
+        $build | Should -Match 'AdskDoctor\.Wpf\.csproj'
+        $build | Should -Match 'AdskDoctor-v\$Version-Wpf\.zip'
+    }
 }
