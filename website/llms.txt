@@ -1,0 +1,9 @@
+# Autodesk Licensing Doctor (AdskDoctor)
+
+> Free open-source Windows diagnostic, cleanup, and recovery tool for Autodesk 2020+ licensing errors (including "Your Autodesk License Is Not Valid", ADLS, AdSSO, Identity Manager, and WebView2).
+
+## Links
+- English Portal: https://adskdoctor.unlockdigital.online/
+- Arabic Portal: https://adskdoctor.unlockdigital.online/ar/
+- GitHub Repository: https://github.com/Es1amAshraf/autodesk-licensing-doctor
+- Official Autodesk Subscriptions: https://unlockdigital.online/products/autodesk
