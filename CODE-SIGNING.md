@@ -1,17 +1,17 @@
 # Code signing policy
 
-**UNLOCK DIGITAL — Autodesk Licensing Doctor**
+**AdskDoctor — Independent Licensing Doctor for Autodesk®**
 
 > **Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).**
 
-## Status (October 2026)
+## Status (December 2026)
 
 **Releases are not signed yet.** The SignPath Foundation reviewed this
-project's application in October 2026 and deferred it: the Foundation program
-requires visible community adoption (stars, forks, external references,
-sustained activity) that a project this young cannot show yet. The maintainers
-were explicitly invited to re-apply once the project has gained broader
-recognition.
+project's initial application in October 2026 and deferred it while waiting for
+broader community adoption. After adding full CI checks (`Pester` +
+`PSScriptAnalyzer`), a `.NET 8 WPF` desktop wrapper, and OSS governance policies
+(`SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`), an updated
+re-application was submitted in **December 2026** and is currently under review.
 
 Until then: **verify every download by SHA256** against `SHA256SUMS.txt` /
 `RELEASES.md` on the release page, and expect the Windows *"Unknown Publisher"*
@@ -87,14 +87,14 @@ This project collects nothing. See [PRIVACY.md](PRIVACY.md):
 PowerShell (no extra tools needed):
 
 ```powershell
-Get-AuthenticodeSignature .\UNLOCK-DIGITAL-AdskDoctor-Setup-1.2.9.exe |
+Get-AuthenticodeSignature .\UNLOCK-DIGITAL-AdskDoctor-Setup-1.5.11.exe |
     Format-List Status, StatusMessage, @{n='Signer';e={$_.SignerCertificate.Subject}}, TimeStamperCertificate
 ```
 
 Windows SDK `signtool`:
 
 ```cmd
-signtool verify /pa /v UNLOCK-DIGITAL-AdskDoctor-Setup-1.2.9.exe
+signtool verify /pa /v UNLOCK-DIGITAL-AdskDoctor-Setup-1.5.11.exe
 ```
 
 Or right-click the file → **Properties** → **Digital Signatures** tab.
