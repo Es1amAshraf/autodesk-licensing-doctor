@@ -16,7 +16,7 @@
   function setShot(lang) {
     if (!shotImage) { return; }
     var isArabic = lang === "ar";
-    shotImage.src = assetPrefix + (isArabic ? "assets/screenshot-ar-20261021.png" : "assets/screenshot-en-20261021.png");
+    shotImage.src = assetPrefix + (isArabic ? "assets/screenshot-ar-20261215.png" : "assets/screenshot-en-20261215.png");
     shotImage.alt = isArabic ? "واجهة UNLOCK DIGITAL بالعربية" : "UNLOCK DIGITAL English interface";
     if (shotTitle) {
       shotTitle.textContent = isArabic
@@ -33,7 +33,7 @@
   function setHero(lang) {
     var isArabic = lang === "ar";
     if (heroShot) {
-      heroShot.src = assetPrefix + (isArabic ? "assets/screenshot-ar-20261021.png" : "assets/screenshot-en-20261021.png");
+      heroShot.src = assetPrefix + (isArabic ? "assets/screenshot-ar-20261215.png" : "assets/screenshot-en-20261215.png");
     }
     if (heroWindowTitle) {
       heroWindowTitle.textContent = isArabic
