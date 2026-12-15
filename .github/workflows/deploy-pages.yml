@@ -19,6 +19,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Fetch release assets into website/downloads
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VER=$(python3 -c "import json; print(json.load(open('website/update.json'))['version'])")
+          mkdir -p website/downloads
+          gh release download "v$VER" --dir website/downloads --clobber
+          cp -f website/downloads/SHA256SUMS.txt website/SHA256SUMS.txt
+
       - name: Deploy to Cloudflare Pages (adskdoctor-site)
         uses: cloudflare/wrangler-action@v3
         with:
