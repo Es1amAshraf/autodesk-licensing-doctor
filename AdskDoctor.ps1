@@ -1475,6 +1475,19 @@ foreach ($h in $AutodeskHosts) {
     elseif ($reachable) { Add-Finding OK 'Network' ("{0} reachable on 443 ({1})" -f $h, $resolved) '' }
     else { Add-Finding WARN 'Network' ("{0} NOT reachable on 443 ({1})" -f $h, $resolved) 'Proxy/firewall/DNS' }
 }
+try {
+    $nat64Hits = @()
+    foreach ($ep in @('accounts.autodesk.com', 'developer.api.autodesk.com', 'cur.autodesk.com')) {
+        try {
+            $ips = [System.Net.Dns]::GetHostAddresses($ep) | ForEach-Object { $_.IPAddressToString }
+            $nat = $ips | Where-Object { $_ -match '^64:ff9b::' } | Select-Object -First 1
+            if ($nat) { $nat64Hits += ("{0} -> {1}" -f $ep, $nat) }
+        } catch {}
+    }
+    if ($nat64Hits.Count -gt 0) {
+        Add-Finding WARN 'Network' ('Autodesk endpoints resolve via NAT64/IPv6 (' + ($nat64Hits -join '; ') + ') - may cause Error 3030') 'Disable IPv6 (ms_tcpip6) on the active network adapter and run ipconfig /flushdns'
+    }
+} catch {}
 
 # ===========================================================================
 # 14. Proxy

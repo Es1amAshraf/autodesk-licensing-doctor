@@ -1492,4 +1492,11 @@ Describe 'Component update inside Repair' {
         $repair | Should -Match 'AdskIdentityManager-UCT-Installer\\x64\\AdskIdentityManager\\AdskIdentityManager-Installer\.exe'
         $repair | Should -Match 'Identity Manager \(direct fallback\)'
     }
+
+    It 'flags NAT64/IPv6 (64:ff9b::) resolution on Autodesk endpoints as a potential Error 3030 cause' {
+        $diag = Get-Content -LiteralPath (Join-Path $script:Root 'AdskDoctor.ps1') -Raw
+        $diag | Should -Match '64:ff9b::'
+        $diag | Should -Match 'Error 3030'
+        $diag | Should -Match 'ms_tcpip6'
+    }
 }

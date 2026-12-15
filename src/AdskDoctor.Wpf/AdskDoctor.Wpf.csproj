@@ -9,7 +9,7 @@
     <RootNamespace>AdskDoctor.Wpf</RootNamespace>
     <ApplicationIcon>..\..\AdskDoctor.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.5.10</Version>
+    <Version>1.5.11</Version>
     <Company>UNLOCK DIGITAL</Company>
     <Product>Autodesk Licensing Doctor</Product>
     <Copyright>UNLOCK DIGITAL - Eng. Eslam Ashraf</Copyright>

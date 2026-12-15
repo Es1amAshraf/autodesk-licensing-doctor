@@ -23,17 +23,17 @@ Windows 10 / 11 · GUI in **Arabic + English** · no installation required.
 
 | What | Link |
 |------|------|
-| **Installer (recommended)** — `UNLOCK-DIGITAL-AdskDoctor-Setup-1.5.10.exe` (2.41 MB) | [GitHub release](https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/tag/v1.5.10) · local: `releases\v1.5.10\` · live: <https://adskdoctor.unlockdigital.online/#download> |
-| Portable `.zip` (no install), `.NET 8 WPF` `.zip`, and full source | [releases page](https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/latest) · local: `releases\v1.5.10\` |
+| **Installer (recommended)** — `UNLOCK-DIGITAL-AdskDoctor-Setup-1.5.11.exe` (2.41 MB) | [GitHub release](https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/tag/v1.5.11) · local: `releases\v1.5.11\` · live: <https://adskdoctor.unlockdigital.online/#download> |
+| Portable `.zip` (no install), `.NET 8 WPF` `.zip`, and full source | [releases page](https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/latest) · local: `releases\v1.5.11\` |
 | Always the newest release | <https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/latest> |
 
-SHA256 of the local v1.5.10 files (also in `releases\v1.5.10\SHA256SUMS.txt`):
+SHA256 of the local v1.5.11 files (also in `releases\v1.5.11\SHA256SUMS.txt`):
 
 ```text
-ED9309329E23A5916A31AB2C1AD387BE5588301AEA2F2752984A5761DB1E9440  AdskDoctor-v1.5.10-Project.zip
-B68D7B2FE3B22864198804AA06F7FA91D333C25ED81973DB10CAD1400D3C0C1F  AdskDoctor-v1.5.10-Portable.zip
-B6FB38147DB96F15F140A7520A7C3C39928DBCDA0EFDB84A2532EA2991EC13A3  UNLOCK-DIGITAL-AdskDoctor-Setup-1.5.10.exe
-E0635EA0CBA62741EECBE8F7EAD5E5C74BF3B5BF7FF3B8933AEB61AD56518151  AdskDoctor-v1.5.10-Wpf.zip
+FFC705FA83B45400FE0397E1716EF052B1A036023FF20ACD79FB233A0CC53B38  AdskDoctor-v1.5.11-Project.zip
+F74B544476E8680B8FC4584B87AE29AB0732B00E5C58130DB5BC5D1CCDCF5245  AdskDoctor-v1.5.11-Portable.zip
+ED8423BFAC0781776A38E5AC7DD38A8A9ACA4DEA7E6880FA90584246F3AC1C00  UNLOCK-DIGITAL-AdskDoctor-Setup-1.5.11.exe
+442EC60886499BFDB2A12B63A194F31FE4B38218788F6B2F30D5FAC50F84327E  AdskDoctor-v1.5.11-Wpf.zip
 ```
 
 See [Verify your download](#verify-your-download).

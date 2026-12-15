@@ -1,5 +1,14 @@
 ﻿# UNLOCK DIGITAL - Autodesk Licensing Doctor - Releases
 
+## v1.5.11  (2026-12-15 19:50:35)
+
+
+
+- `AdskDoctor-v1.5.11-Project.zip`  -  0.47 MB  -  SHA256 `FFC705FA83B45400FE0397E1716EF052B1A036023FF20ACD79FB233A0CC53B38`
+- `AdskDoctor-v1.5.11-Portable.zip`  -  0.44 MB  -  SHA256 `F74B544476E8680B8FC4584B87AE29AB0732B00E5C58130DB5BC5D1CCDCF5245`
+- `UNLOCK-DIGITAL-AdskDoctor-Setup-1.5.11.exe`  -  2.41 MB  -  SHA256 `ED8423BFAC0781776A38E5AC7DD38A8A9ACA4DEA7E6880FA90584246F3AC1C00`
+- `AdskDoctor-v1.5.11-Wpf.zip`  -  0.58 MB  -  SHA256 `442EC60886499BFDB2A12B63A194F31FE4B38218788F6B2F30D5FAC50F84327E`
+
 ## v1.5.10  (2026-12-15 19:31:30)
 
 Verify Identity Manager signature, stop AdskIdentityManager and clear Identity Services cache (fixes Error Code 3202), verify AdSSO signature, fallback to Run-GUI.cmd on self-update relaunch, and include lightweight .NET 8 WPF build.

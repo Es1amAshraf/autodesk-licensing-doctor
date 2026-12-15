@@ -1,10 +1,10 @@
 {
-  "version": "1.5.10",
-  "portableUrl": "https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/download/v1.5.10/AdskDoctor-v1.5.10-Portable.zip",
-  "sha256": "B68D7B2FE3B22864198804AA06F7FA91D333C25ED81973DB10CAD1400D3C0C1F",
-  "sha256Url": "https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/download/v1.5.10/SHA256SUMS.txt",
+  "version": "1.5.11",
+  "portableUrl": "https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/download/v1.5.11/AdskDoctor-v1.5.11-Portable.zip",
+  "sha256": "F74B544476E8680B8FC4584B87AE29AB0732B00E5C58130DB5BC5D1CCDCF5245",
+  "sha256Url": "https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/download/v1.5.11/SHA256SUMS.txt",
   "downloadPage": "https://adskdoctor.unlockdigital.online/#download",
-  "notes": "v1.5.10: Verify Identity Manager & AdSSO signatures, clear Identity Services cache (fixes Error Code 3202), Run-GUI.cmd fallback on self-update, and .NET 8 WPF build.",
+  "notes": "v1.5.11: Fix Error Code 3202 when broken AdskIdentityManager folder tricks ODIS into skipping install (plus direct inner-installer fallback), and detect NAT64/IPv6 (64:ff9b::) causing Error Code 3030.",
   "components": {
     "adls": {
       "version": "17.2.0.17154",
