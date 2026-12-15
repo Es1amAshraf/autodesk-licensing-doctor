@@ -1074,7 +1074,7 @@ foreach ($n in 'BtnDiag','BtnBackup','BtnClean','BtnRepair','BtnUndo','BtnPurge'
 
 # The version comes from the compiled exe (even when launched via Run-GUI.cmd
 # / powershell.exe), so a support request always shows the real build version.
-$script:appVersion = '1.5.11'
+$script:appVersion = '1.5.12'
 try {
     $proc = [System.Diagnostics.Process]::GetCurrentProcess()
     if ($proc.ProcessName -notin @('powershell', 'pwsh')) {

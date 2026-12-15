@@ -1,10 +1,10 @@
 {
-  "version": "1.5.11",
-  "portableUrl": "https://adskdoctor.unlockdigital.online/downloads/AdskDoctor-v1.5.11-Portable.zip",
-  "sha256": "90A4FB2DD2FD45D6A0975BB73BE74A8B19D711ABDC3097604B089C261536E8E5",
+  "version": "1.5.12",
+  "portableUrl": "https://adskdoctor.unlockdigital.online/downloads/AdskDoctor-v1.5.12-Portable.zip",
+  "sha256": "F3D1213B820A32574B3A1698E854D950C7F8520F7D4E3206368D061EDF8C764B",
   "sha256Url": "https://adskdoctor.unlockdigital.online/downloads/SHA256SUMS.txt",
   "downloadPage": "https://adskdoctor.unlockdigital.online/#download",
-  "notes": "v1.5.11: Fix Error Code 3202 when broken AdskIdentityManager folder tricks ODIS into skipping install (plus direct inner-installer fallback), and detect NAT64/IPv6 (64:ff9b::) causing Error Code 3030.",
+  "notes": "v1.5.12: Hotfix for Repair.ps1 calling Test-AutodeskSigned instead of Test-AutodeskSignature (fixes CommandNotFoundException during component signature checks), plus v1.5.11 Error 3202 & 3030 fixes.",
   "components": {
     "adls": {
       "version": "17.2.0.17154",

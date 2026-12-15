@@ -1460,7 +1460,8 @@ Describe 'Component update inside Repair' {
     It 'verifies AdSSO Authenticode signature in Test-AdssO and falls back to Run-GUI.cmd in Update.ps1' {
         $repair = Get-Content -LiteralPath (Join-Path $script:Root 'Repair.ps1') -Raw
         $block  = [regex]::Match($repair, '(?s)function Test-AdssO \{(.*?)\r?\n\}').Groups[1].Value
-        $block  | Should -Match 'Test-AutodeskSigned'
+        $block  | Should -Match 'Test-AutodeskSignature'
+        $repair | Should -Not -Match 'Test-AutodeskSigned'
 
         $upd = Get-Content -LiteralPath (Join-Path $script:Root 'Update.ps1') -Raw
         $upd | Should -Match 'Run-GUI\.cmd'
@@ -1481,7 +1482,7 @@ Describe 'Component update inside Repair' {
 
     It 'verifies Identity Manager signature, stops AdskIdentityManager, and clears Identity Services cache' {
         $repair = Get-Content -LiteralPath (Join-Path $script:Root 'Repair.ps1') -Raw
-        $repair | Should -Match 'Test-AutodeskSigned -Path \$idmExe'
+        $repair | Should -Match 'Test-AutodeskSignature \$idmExe'
         $repair | Should -Match "'AdskIdentityManager'"
         $repair | Should -Match 'Autodesk\\Identity Services'
     }

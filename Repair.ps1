@@ -325,12 +325,12 @@ function Test-AdssO {
         (Join-Path $CommonFiles 'AdSSO'))) {
         $adssoExe = Join-Path $base 'AdSSO.exe'
         if (Test-Path -LiteralPath $adssoExe) {
-            if (Test-AutodeskSigned -Path $adssoExe) { return $true }
+            if (Test-AutodeskSignature $adssoExe) { return $true }
             continue
         }
         foreach ($leaf in @('AdSSOClient.dll','AdpClientService.exe')) {
             $cand = Join-Path $base $leaf
-            if ((Test-Path -LiteralPath $cand) -and (Test-AutodeskSigned -Path $cand)) { return $true }
+            if ((Test-Path -LiteralPath $cand) -and (Test-AutodeskSignature $cand)) { return $true }
         }
     }
     # 2020-2023 products sign in through the standalone AdSSO component even
@@ -456,7 +456,7 @@ $adlsOk       = $stack.InstallOk       # service + a complete genuine build exis
 $adlsCurrent  = $stack.CurrentOk       # Current also points at the newest usable build
 $adssOk       = Test-AdssO -Root $adskLicensingRoot -CommonFiles $commonFiles
 $idmExe       = Get-IdentityManagerExe
-$idmOk        = [bool]($idmExe -and (Test-AutodeskSigned -Path $idmExe))
+$idmOk        = [bool]($idmExe -and (Test-AutodeskSignature $idmExe))
 $idmVer       = if ($idmExe) { Get-ExeFileVersion -Path $idmExe } else { $null }
 $adlsUpdateNeeded = [bool]($adlsOk -and $stack.Newest -and $stack.Newest.Version -lt $script:TargetAdlsVersion)
 $idmUpdateNeeded  = [bool]($idmOk -and $idmVer -and $idmVer -lt $script:TargetIdmVersion)
@@ -468,7 +468,7 @@ $wv2Ok        = Test-WebView2
 $odisRoot     = Join-Path $env:ProgramFiles 'Autodesk\AdODIS'
 $odisExe      = Join-Path $odisRoot 'V1\Installer.exe'
 $odisPresent  = Test-Path -LiteralPath $odisExe
-$odisSigned   = if ($odisPresent) { Test-AutodeskSigned -Path $odisExe } else { $false }
+$odisSigned   = if ($odisPresent) { Test-AutodeskSignature $odisExe } else { $false }
 $odisSetupLog = Join-Path $env:LOCALAPPDATA 'Autodesk\ODIS\Setup.log'
 $odisExit356  = $false
 if (Test-Path -LiteralPath $odisSetupLog) {
