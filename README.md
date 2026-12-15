@@ -1,4 +1,4 @@
-# Autodesk Licensing Doctor
+# AdskDoctor — Independent Licensing Doctor for Autodesk®
 
 [![CI](https://github.com/Es1amAshraf/autodesk-licensing-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/Es1amAshraf/autodesk-licensing-doctor/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Es1amAshraf/autodesk-licensing-doctor?label=release)](https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/latest)
@@ -6,7 +6,7 @@
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE)
 
-**UNLOCK DIGITAL** — By Eng. Eslam Ashraf
+Maintained by **Eng. Eslam Ashraf** ([UNLOCK DIGITAL](https://adskdoctor.unlockdigital.online)) · [Security Policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
 
 A portable Windows toolkit for Autodesk resellers and IT pros that **removes
 leftovers of non-genuine Autodesk patches** and **restores healthy official

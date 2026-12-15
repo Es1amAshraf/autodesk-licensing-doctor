@@ -1,58 +1,32 @@
-# Security policy
+# Security Policy
 
-**UNLOCK DIGITAL — Autodesk Licensing Doctor**
+## Supported Versions
 
-## Reporting a vulnerability
-
-Please **do not** open a public issue for a security problem.
-
-Use GitHub's private reporting instead:
-**<https://github.com/Es1amAshraf/autodesk-licensing-doctor/security/advisories/new>**
-
-Include:
-
-- what you found and where (file, phase, line if you have it)
-- how to reproduce it
-- the impact you believe it has
-- a way to reach you
-
-You can expect an acknowledgement within a few days. Please give us a
-reasonable window to fix and release before publishing details.
-
-## What counts as a vulnerability here
-
-This tool runs **elevated** on machines that were previously modified with
-non-genuine software, so we care about:
-
-- anything that lets a **non-administrator** influence what the elevated tool executes
-- path/registry handling that could be abused for **privilege escalation** or arbitrary file write/delete
-- the generated `UNDO.ps1` being exploitable
-- the app executing something from a **non-elevated, user-writable location**
-- backdoors, unexpected network transfer or hidden data collection
-- a published binary whose signature/hash does not match what our CI produced
-  (see [CODE-SIGNING.md](CODE-SIGNING.md))
-
-## Out of scope
-
-- Windows or Autodesk product vulnerabilities (report those to Microsoft / Autodesk)
-- the behaviour of software that the tool intentionally removes
-- SmartScreen / "Unknown Publisher" warnings — see [CODE-SIGNING.md](CODE-SIGNING.md)
-- "the tool asks for administrator rights" — it must, by design
-
-## Supported versions
+Only the latest released version of **AdskDoctor (Licensing Doctor for Autodesk® software)** receives security updates and fixes.
 
 | Version | Supported |
-|---------|-----------|
-| latest release | yes |
-| anything older | no |
+| ------- | --------- |
+| 1.5.x   | :white_check_mark: |
+| < 1.5   | :x: |
 
-## Supply chain / provenance
+## Reporting a Vulnerability
 
-- Releases are built on **GitHub-hosted runners** from this repository only.
-- Once the SignPath Foundation certificate is in place, the application exe and
-  the installer are **signed**; see [CODE-SIGNING.md](CODE-SIGNING.md).
-- Every release ships `SHA256SUMS.txt`; verify before running:
+Please **do not** open a public GitHub issue for security vulnerabilities, credential leaks, or unsafe privilege-escalation bugs.
 
-```powershell
-Get-FileHash .\UNLOCK-DIGITAL-AdskDoctor-Setup-1.2.9.exe -Algorithm SHA256
-```
+Instead, please report them privately via:
+- **GitHub Private Vulnerability Reporting** (`Security` → `Advisories` → `Report a vulnerability` on this repository), or
+- Email: `eslamashrafethical@gmail.com`
+
+Please include:
+1. A clear description of the issue and potential impact.
+2. Steps to reproduce or a proof-of-concept.
+3. Affected file(s) and version.
+
+We aim to acknowledge reports within **48 hours** and provide a fix or mitigation plan as quickly as possible.
+
+## Security Design Principles
+
+- **Zero bundled third-party binaries:** Official Autodesk installers are downloaded at runtime strictly from verified `autodesk.com` / `autodesk.net` HTTPS endpoints.
+- **Authenticode verification:** Downloaded components and local executables are verified via `Get-AuthenticodeSignature` where applicable.
+- **Reversible state:** Registry/service/file cleanups capture a snapshot first so changes can be rolled back via `Restore.ps1`.
+- **SHA256 verification:** Every release ships with `SHA256SUMS.txt` and GitHub Actions build provenance.

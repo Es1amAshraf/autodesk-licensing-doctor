@@ -94,7 +94,8 @@ jobs:
             'UNLOCK-DIGITAL-AdskDoctor.exe',
             'releases\v0.0.0\AdskDoctor-v0.0.0-Project.zip',
             'releases\v0.0.0\AdskDoctor-v0.0.0-Portable.zip',
-            'releases\v0.0.0\UNLOCK-DIGITAL-AdskDoctor-Setup-0.0.0.exe'
+            'releases\v0.0.0\UNLOCK-DIGITAL-AdskDoctor-Setup-0.0.0.exe',
+            'releases\v0.0.0\AdskDoctor-v0.0.0-Wpf.zip'
           )
           foreach ($f in $expected) {
             if (-not (Test-Path -LiteralPath $f)) { throw "the build produced no $f" }
@@ -124,7 +125,7 @@ jobs:
             'Build-Release.ps1', 'AdskDoctor-GUI.ps1', 'AdskDoctor.ps1', 'Backup.ps1',
             'Clean.ps1', 'Purge.ps1', 'Repair.ps1', 'AdskDoctor.ico', 'unlock-logo.ico',
             'make-logo-icon.ps1', 'installer\AdskDoctor.iss', 'LICENSE', 'README.md',
-            'CODE-SIGNING.md', 'PRIVACY.md'
+            'CODE-SIGNING.md', 'PRIVACY.md', 'SECURITY.md', 'CONTRIBUTING.md', 'CODE_OF_CONDUCT.md'
           )
           $missing = @($required | Where-Object { -not (Test-Path $_) })
           if ($missing) { throw ("Missing required file(s): " + ($missing -join ', ')) }
