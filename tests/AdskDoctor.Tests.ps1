@@ -1485,4 +1485,11 @@ Describe 'Component update inside Repair' {
         $repair | Should -Match "'AdskIdentityManager'"
         $repair | Should -Match 'Autodesk\\Identity Services'
     }
+
+    It 'removes broken AdskIdentityManager folder before reinstalling and falls back to inner installer if UCT skips' {
+        $repair = Get-Content -LiteralPath (Join-Path $script:Root 'Repair.ps1') -Raw
+        $repair | Should -Match 'Remove broken AdskIdentityManager folder before reinstalling'
+        $repair | Should -Match 'AdskIdentityManager-UCT-Installer\\x64\\AdskIdentityManager\\AdskIdentityManager-Installer\.exe'
+        $repair | Should -Match 'Identity Manager \(direct fallback\)'
+    }
 }

@@ -782,7 +782,30 @@ $adlsArgs = if ($PSBoundParameters.ContainsKey('SilentArgs')) { $SilentArgs } el
 $idmArgs  = if ($IdentityInstaller -match 'UCT') { '-q' } else { '--mode unattended --unattendedmodeui none' }
 Invoke-Pkg -Label 'ADLS'             -Path $AdlsInstaller     -InstallerArgs $adlsArgs  -Present ($adlsOk -and -not $adlsUpdateNeeded)
 Invoke-Pkg -Label 'AdSSO'            -Path $AdSsoInstaller    -InstallerArgs $SilentArgs -Present $adssOk
+if ($Apply -and -not $idmOk -and $IdentityInstaller -and (Test-Path -LiteralPath $IdentityInstaller)) {
+    $idmRoot = Join-Path $env:ProgramFiles 'Autodesk\AdskIdentityManager'
+    if (Test-Path -LiteralPath $idmRoot) {
+        Step 'Remove broken AdskIdentityManager folder before reinstalling' {
+            Get-Process -Name 'AdskIdentityManager' -ErrorAction SilentlyContinue |
+                Stop-Process -Force -ErrorAction SilentlyContinue
+            $idmCur = Join-Path $idmRoot 'Current'
+            if (Test-Path -LiteralPath $idmCur) {
+                cmd /c rmdir "$idmCur" 2>$null | Out-Null
+            }
+            Remove-Item -LiteralPath $idmRoot -Recurse -Force -ErrorAction SilentlyContinue
+            if (Test-Path -LiteralPath $idmRoot) {
+                cmd /c rmdir /s /q "$idmRoot" 2>$null | Out-Null
+            }
+        }
+    }
+}
 Invoke-Pkg -Label 'Identity Manager' -Path $IdentityInstaller -InstallerArgs $idmArgs   -Present ($idmOk -and -not $idmUpdateNeeded)
+if ($Apply -and (-not $idmOk -or $idmUpdateNeeded) -and $IdentityInstaller -and (Test-Path -LiteralPath $IdentityInstaller) -and -not (Get-IdentityManagerExe)) {
+    $innerIdm = Join-Path $env:TEMP 'AdskIdentityManager-UCT-Installer\x64\AdskIdentityManager\AdskIdentityManager-Installer.exe'
+    if (Test-Path -LiteralPath $innerIdm) {
+        Invoke-Pkg -Label 'Identity Manager (direct fallback)' -Path $innerIdm -InstallerArgs '--mode unattended --unattendedmodeui none' -Present $false
+    }
+}
 Invoke-Pkg -Label 'Genuine'          -Path $GenuineInstaller  -InstallerArgs $SilentArgs -Present $genuineOk
 # the WebView2 installers (Evergreen bootstrapper and the standalone package)
 # both accept /silent /install
