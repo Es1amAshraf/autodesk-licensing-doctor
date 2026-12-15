@@ -456,7 +456,7 @@ $adlsOk       = $stack.InstallOk       # service + a complete genuine build exis
 $adlsCurrent  = $stack.CurrentOk       # Current also points at the newest usable build
 $adssOk       = Test-AdssO -Root $adskLicensingRoot -CommonFiles $commonFiles
 $idmExe       = Get-IdentityManagerExe
-$idmOk        = [bool]$idmExe
+$idmOk        = [bool]($idmExe -and (Test-AutodeskSigned -Path $idmExe))
 $idmVer       = if ($idmExe) { Get-ExeFileVersion -Path $idmExe } else { $null }
 $adlsUpdateNeeded = [bool]($adlsOk -and $stack.Newest -and $stack.Newest.Version -lt $script:TargetAdlsVersion)
 $idmUpdateNeeded  = [bool]($idmOk -and $idmVer -and $idmVer -lt $script:TargetIdmVersion)
@@ -529,7 +529,7 @@ foreach ($svc in @('AdskLicensingService','AdskLicensingAgent')) {
         Step ("Stop {0}" -f $svc) { Stop-Service -Name $sn -Force -ErrorAction SilentlyContinue }
     }
 }
-foreach ($procName in @('AdskLicensingAgent','ADSKLicenseAgent','AdskLicensingInstHelper')) {
+foreach ($procName in @('AdskLicensingAgent','ADSKLicenseAgent','AdskLicensingInstHelper','AdskIdentityManager')) {
     foreach ($p in @(Get-Process -Name $procName -ErrorAction SilentlyContinue)) {
         $procId = $p.Id
         Step ("Stop the {0} process (PID {1})" -f $procName, $procId) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
@@ -965,7 +965,8 @@ Section 'Sign-in token cache'
 $lockedCache = @()
 foreach ($p in @(
     (Join-Path $env:LOCALAPPDATA 'Autodesk\Web Services'),
-    (Join-Path $env:APPDATA 'Autodesk\Web Services'))) {
+    (Join-Path $env:APPDATA 'Autodesk\Web Services'),
+    (Join-Path $env:LOCALAPPDATA 'Autodesk\Identity Services'))) {
     if (Test-Path -LiteralPath $p) {
         $pp = $p
         # A running product (acad, revit...) keeps WebServices.log open. The

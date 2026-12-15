@@ -1478,4 +1478,11 @@ Describe 'Component update inside Repair' {
         $wf | Should -Match 'autodesk\\\.\(com\|net\)'
         $wf | Should -Match 'website/update\.json'
     }
+
+    It 'verifies Identity Manager signature, stops AdskIdentityManager, and clears Identity Services cache' {
+        $repair = Get-Content -LiteralPath (Join-Path $script:Root 'Repair.ps1') -Raw
+        $repair | Should -Match 'Test-AutodeskSigned -Path \$idmExe'
+        $repair | Should -Match "'AdskIdentityManager'"
+        $repair | Should -Match 'Autodesk\\Identity Services'
+    }
 }
