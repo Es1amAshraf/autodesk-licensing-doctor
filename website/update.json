@@ -1,7 +1,7 @@
 {
   "version": "1.5.11",
   "portableUrl": "https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/download/v1.5.11/AdskDoctor-v1.5.11-Portable.zip",
-  "sha256": "F74B544476E8680B8FC4584B87AE29AB0732B00E5C58130DB5BC5D1CCDCF5245",
+  "sha256": "90A4FB2DD2FD45D6A0975BB73BE74A8B19D711ABDC3097604B089C261536E8E5",
   "sha256Url": "https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/download/v1.5.11/SHA256SUMS.txt",
   "downloadPage": "https://adskdoctor.unlockdigital.online/#download",
   "notes": "v1.5.11: Fix Error Code 3202 when broken AdskIdentityManager folder tricks ODIS into skipping install (plus direct inner-installer fallback), and detect NAT64/IPv6 (64:ff9b::) causing Error Code 3030.",
