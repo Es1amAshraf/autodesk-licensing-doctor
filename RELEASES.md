@@ -1,5 +1,14 @@
 ﻿# UNLOCK DIGITAL - Autodesk Licensing Doctor - Releases
 
+## v1.5.10  (2026-12-15 19:31:30)
+
+Verify Identity Manager signature, stop AdskIdentityManager and clear Identity Services cache (fixes Error Code 3202), verify AdSSO signature, fallback to Run-GUI.cmd on self-update relaunch, and include lightweight .NET 8 WPF build.
+
+- `AdskDoctor-v1.5.10-Project.zip`  -  0.47 MB  -  SHA256 `ED9309329E23A5916A31AB2C1AD387BE5588301AEA2F2752984A5761DB1E9440`
+- `AdskDoctor-v1.5.10-Portable.zip`  -  0.44 MB  -  SHA256 `B68D7B2FE3B22864198804AA06F7FA91D333C25ED81973DB10CAD1400D3C0C1F`
+- `UNLOCK-DIGITAL-AdskDoctor-Setup-1.5.10.exe`  -  2.41 MB  -  SHA256 `B6FB38147DB96F15F140A7520A7C3C39928DBCDA0EFDB84A2532EA2991EC13A3`
+- `AdskDoctor-v1.5.10-Wpf.zip`  -  0.58 MB  -  SHA256 `E0635EA0CBA62741EECBE8F7EAD5E5C74BF3B5BF7FF3B8933AEB61AD56518151`
+
 ## v1.5.9  (2026-12-02 14:59:34)
 
 Detect and clean ODIS/AdSSO/ADP IFEO Debugger=Blocked keys (ProcessManager.exe, DownloadManager.exe, install_manager.exe, install_helper_tool.exe, LogAnalyzer.exe), auto-detect and reinstall broken AdODIS (exit code 356) in Repair, and show real EXE version even when launched via Run-GUI.cmd.

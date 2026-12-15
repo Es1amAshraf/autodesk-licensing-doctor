@@ -308,18 +308,26 @@ if ($usedInno) {
 
 # Optional C# (.NET 8 WPF) lightweight portable archive alongside PowerShell
 $wpfProj = Join-Path $root 'src\AdskDoctor.Wpf\AdskDoctor.Wpf.csproj'
-$dotnetExe = (Get-Command dotnet.exe -ErrorAction SilentlyContinue).Source
-if (-not $dotnetExe) {
-    $localDotnet = Join-Path $env:LOCALAPPDATA 'Microsoft\dotnet\dotnet.exe'
-    if (Test-Path -LiteralPath $localDotnet) { $dotnetExe = $localDotnet }
+$dotnetExe = $null
+foreach ($cand in @((Join-Path $env:LOCALAPPDATA 'Microsoft\dotnet\dotnet.exe'), (Get-Command dotnet.exe -ErrorAction SilentlyContinue).Source)) {
+    if ($cand -and (Test-Path -LiteralPath $cand)) {
+        $prevEAP = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+        $sdks = & $cand --list-sdks 2>$null
+        $ErrorActionPreference = $prevEAP
+        if ($sdks) { $dotnetExe = $cand; break }
+    }
 }
 if ($dotnetExe -and (Test-Path -LiteralPath $wpfProj)) {
     Write-Step "Publishing lightweight C# WPF build ..."
     $sWpf = Join-Path $stage 'wpf'
     New-Item -ItemType Directory -Force -Path $sWpf | Out-Null
     Copy-Item (Join-Path $sPort '*') $sWpf -Recurse -Force
-    $pubOut = & $dotnetExe publish $wpfProj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true "-p:Version=$Version" -o $sWpf 2>&1
-    if ($LASTEXITCODE -eq 0) {
+    $prevEAP = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    try {
+        $pubOut = & $dotnetExe publish $wpfProj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true "-p:Version=$Version" -o $sWpf 2>&1
+        $pubCode = $LASTEXITCODE
+    } finally { $ErrorActionPreference = $prevEAP }
+    if ($pubCode -eq 0) {
         Get-ChildItem -LiteralPath $sWpf -Filter '*.pdb' -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
         $zipWpf = Join-Path $releaseDir ("AdskDoctor-v$Version-Wpf.zip")
         New-Zip $sWpf $zipWpf
