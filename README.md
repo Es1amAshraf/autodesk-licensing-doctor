@@ -23,16 +23,17 @@ Windows 10 / 11 · GUI in **Arabic + English** · no installation required.
 
 | What | Link |
 |------|------|
-| **Installer (recommended)** — `UNLOCK-DIGITAL-AdskDoctor-Setup-1.5.9.exe` (2.41 MB) | [GitHub release](https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/tag/v1.5.9) · local: `releases\v1.5.9\` · live: <https://adskdoctor.unlockdigital.online/#download> |
-| Portable `.zip` (no install) and full source | [releases page](https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/latest) · local: `releases\v1.5.9\` |
+| **Installer (recommended)** — `UNLOCK-DIGITAL-AdskDoctor-Setup-1.5.10.exe` (2.41 MB) | [GitHub release](https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/tag/v1.5.10) · local: `releases\v1.5.10\` · live: <https://adskdoctor.unlockdigital.online/#download> |
+| Portable `.zip` (no install), `.NET 8 WPF` `.zip`, and full source | [releases page](https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/latest) · local: `releases\v1.5.10\` |
 | Always the newest release | <https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/latest> |
 
-SHA256 of the local v1.5.9 files (also in `releases\v1.5.9\SHA256SUMS.txt`):
+SHA256 of the local v1.5.10 files (also in `releases\v1.5.10\SHA256SUMS.txt`):
 
 ```text
-A3118FEDD3E508DEC0CD5B61C36D0201EF3A0692F2DA6B200D476DA95BD3405D  AdskDoctor-v1.5.9-Project.zip
-30979CF3BF1C60203BEB9543B70C66DDC25F0604AC8FCAA76BA842E7B730DB54  AdskDoctor-v1.5.9-Portable.zip
-DAEAD052315EA796D1084B69AA736BA95CD6F4BE468E95E3FBE395C8DF394CC9  UNLOCK-DIGITAL-AdskDoctor-Setup-1.5.9.exe
+ED9309329E23A5916A31AB2C1AD387BE5588301AEA2F2752984A5761DB1E9440  AdskDoctor-v1.5.10-Project.zip
+B68D7B2FE3B22864198804AA06F7FA91D333C25ED81973DB10CAD1400D3C0C1F  AdskDoctor-v1.5.10-Portable.zip
+B6FB38147DB96F15F140A7520A7C3C39928DBCDA0EFDB84A2532EA2991EC13A3  UNLOCK-DIGITAL-AdskDoctor-Setup-1.5.10.exe
+E0635EA0CBA62741EECBE8F7EAD5E5C74BF3B5BF7FF3B8933AEB61AD56518151  AdskDoctor-v1.5.10-Wpf.zip
 ```
 
 See [Verify your download](#verify-your-download).

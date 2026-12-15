@@ -1,10 +1,10 @@
 {
-  "version": "1.5.9",
-  "portableUrl": "https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/download/v1.5.9/AdskDoctor-v1.5.9-Portable.zip",
-  "sha256": "30979CF3BF1C60203BEB9543B70C66DDC25F0604AC8FCAA76BA842E7B730DB54",
-  "sha256Url": "https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/download/v1.5.9/SHA256SUMS.txt",
+  "version": "1.5.10",
+  "portableUrl": "https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/download/v1.5.10/AdskDoctor-v1.5.10-Portable.zip",
+  "sha256": "B68D7B2FE3B22864198804AA06F7FA91D333C25ED81973DB10CAD1400D3C0C1F",
+  "sha256Url": "https://github.com/Es1amAshraf/autodesk-licensing-doctor/releases/download/v1.5.10/SHA256SUMS.txt",
   "downloadPage": "https://adskdoctor.unlockdigital.online/#download",
-  "notes": "v1.5.9: Detect/clean ODIS/AdSSO/ADP IFEO blocks, auto-repair broken AdODIS (exit code 356), and show real EXE version via Run-GUI.cmd.",
+  "notes": "v1.5.10: Verify Identity Manager & AdSSO signatures, clear Identity Services cache (fixes Error Code 3202), Run-GUI.cmd fallback on self-update, and .NET 8 WPF build.",
   "components": {
     "adls": {
       "version": "17.2.0.17154",
