@@ -1084,7 +1084,13 @@ try {
         $sideExe = Join-Path $here 'UNLOCK-DIGITAL-AdskDoctor.exe'
         if (Test-Path -LiteralPath $sideExe) {
             $fvi = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($sideExe)
-            if ($fvi -and $fvi.FileVersion) { $script:appVersion = $fvi.FileVersion }
+            if ($fvi -and $fvi.FileVersion) {
+                try {
+                    if ([version]$fvi.FileVersion -gt [version]$script:appVersion) {
+                        $script:appVersion = $fvi.FileVersion
+                    }
+                } catch {}
+            }
         }
     }
 } catch {}
