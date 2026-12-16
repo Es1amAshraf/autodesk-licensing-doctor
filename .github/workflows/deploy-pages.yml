@@ -7,6 +7,8 @@ on:
     paths:
       - 'website/**'
       - '.github/workflows/deploy-pages.yml'
+  release:
+    types: [published]
   workflow_dispatch:
 
 jobs:
@@ -24,8 +26,12 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           VER=$(python3 -c "import json; print(json.load(open('website/update.json'))['version'])")
+          TAG="v$VER"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            TAG=$(gh release list --limit 1 --json tagName --jq '.[0].tagName')
+          fi
           mkdir -p website/downloads
-          gh release download "v$VER" --dir website/downloads --clobber
+          gh release download "$TAG" --dir website/downloads --clobber
           cp -f website/downloads/SHA256SUMS.txt website/SHA256SUMS.txt
 
       - name: Deploy to Cloudflare Pages (adskdoctor-site)
