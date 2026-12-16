@@ -1500,4 +1500,11 @@ Describe 'Component update inside Repair' {
         $diag | Should -Match 'Error 3030'
         $diag | Should -Match 'ms_tcpip6'
     }
+
+    It 'Protect-DirectoryAcl in Update.ps1 only uses (OI)(CI) on containers and not on files' {
+        $upd = Get-Content -LiteralPath (Join-Path $script:Root 'Update.ps1') -Raw
+        $upd | Should -Match 'PathType Container'
+        $upd | Should -Match '\*S-1-5-32-544:F'
+        $upd | Should -Match 'apply-update-\{0\}\.ps1'
+    }
 }
