@@ -15,7 +15,7 @@ Please **do not** open a public GitHub issue for security vulnerabilities, crede
 
 Instead, please report them privately via:
 - **GitHub Private Vulnerability Reporting** (`Security` → `Advisories` → `Report a vulnerability` on this repository), or
-- Email: `eslamashrafethical@gmail.com`
+- Email: `eslamashraf.it@gmail.com`
 
 Please include:
 1. A clear description of the issue and potential impact.
