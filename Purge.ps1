@@ -513,7 +513,20 @@ foreach ($t in $folderFound) {
             Write-Host ("  [ done ] Remove folder {0}" -f $tt) -ForegroundColor Green
             $script:Changes++
         } else {
-            Write-Host ("  [WARN] Partial remove {0} (locked files in use - restart Windows to clear)" -f $tt) -ForegroundColor Yellow
+            # Queue locked shell-extension DLLs (e.g. AcShellExtension.dll) for deletion on next reboot
+            try {
+                if (-not ('Win32MoveFile' -as [type])) {
+                    Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public class Win32MoveFile { [DllImport("kernel32.dll", SetLastError=true, CharSet=CharSet.Unicode)] public static extern bool MoveFileEx(string lpExistingFileName, string lpNewFileName, int dwFlags); }' -ErrorAction Stop
+                }
+                foreach ($rem in @(Get-ChildItem -LiteralPath $tt -Recurse -File -Force -ErrorAction SilentlyContinue)) {
+                    [void][Win32MoveFile]::MoveFileEx($rem.FullName, $null, 4)
+                }
+                foreach ($remDir in @(Get-ChildItem -LiteralPath $tt -Recurse -Directory -Force -ErrorAction SilentlyContinue | Sort-Object { $_.FullName.Length } -Descending)) {
+                    [void][Win32MoveFile]::MoveFileEx($remDir.FullName, $null, 4)
+                }
+                [void][Win32MoveFile]::MoveFileEx($tt, $null, 4)
+            } catch {}
+            Write-Host ("  [WARN] Partial remove {0} (locked files queued for deletion on reboot)" -f $tt) -ForegroundColor Yellow
         }
     } else {
         Write-Host ("  [preview] Remove folder {0}" -f $tt) -ForegroundColor DarkGray
@@ -816,8 +829,7 @@ if ($Apply) {
     Write-Host ''
     Write-Host '   Next steps:' -ForegroundColor Cyan
     Write-Host '     1. Restart Windows (releases files that were still locked).' -ForegroundColor Cyan
-    Write-Host '     2. Install a fresh official copy of the product you need.' -ForegroundColor Cyan
-    Write-Host '        (top bar -> Download official products -> manage.autodesk.com)' -ForegroundColor Cyan
+    Write-Host '     2. Install a fresh official copy from https://manage.autodesk.com' -ForegroundColor Cyan
     Write-Host '     3. Sign in with the licensed Autodesk account (single-user).' -ForegroundColor Cyan
 } else {
     Write-Host '   PREVIEW only - nothing was changed.' -ForegroundColor Green
