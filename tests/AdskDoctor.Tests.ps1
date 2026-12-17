@@ -1507,4 +1507,11 @@ Describe 'Component update inside Repair' {
         $upd | Should -Match '\*S-1-5-32-544:F'
         $upd | Should -Match 'apply-update-\{0\}\.ps1'
     }
+
+    It 'Purge.ps1 stops AdskAccessService/ADPClientService before folder sweep and warns cleanly on locked folders' {
+        $purge = Get-Content -LiteralPath (Join-Path $script:Root 'Purge.ps1') -Raw
+        $purge | Should -Match 'AdskAccessService'
+        $purge | Should -Match 'ADPClientService'
+        $purge | Should -Match 'Partial remove'
+    }
 }

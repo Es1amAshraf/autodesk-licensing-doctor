@@ -496,6 +496,10 @@ foreach ($u in $userProfiles) {
 $folderTargets = @($folderTargets | Where-Object { $_ } | Select-Object -Unique)
 $folderFound = @($folderTargets | Where-Object { Test-Path -LiteralPath $_ })
 if ($folderFound.Count -eq 0) { Write-Host '  none' -ForegroundColor DarkGray }
+if ($script:Apply -and $folderFound.Count -gt 0) {
+    Get-Process -Name 'AdskAccessService','AdskAccessServiceHost','AdskAccessEventBroker','ADPClientService','AdskLicensingService','AdskIdentityManager','FNPLicensingService64' -ErrorAction SilentlyContinue |
+        Stop-Process -Force -ErrorAction SilentlyContinue
+}
 foreach ($t in $folderFound) {
     $rp = (Resolve-Path -LiteralPath $t -ErrorAction SilentlyContinue).Path
     if ($rp -and $PSScriptRoot -and ($PSScriptRoot -like ($rp + '\*'))) {
@@ -503,7 +507,17 @@ foreach ($t in $folderFound) {
         continue
     }
     $tt = $t
-    Step ("Remove folder {0}" -f $tt) { Remove-Item -LiteralPath $tt -Recurse -Force }
+    if ($script:Apply) {
+        Remove-Item -LiteralPath $tt -Recurse -Force -ErrorAction SilentlyContinue
+        if (-not (Test-Path -LiteralPath $tt)) {
+            Write-Host ("  [ done ] Remove folder {0}" -f $tt) -ForegroundColor Green
+            $script:Changes++
+        } else {
+            Write-Host ("  [WARN] Partial remove {0} (locked files in use - restart Windows to clear)" -f $tt) -ForegroundColor Yellow
+        }
+    } else {
+        Write-Host ("  [preview] Remove folder {0}" -f $tt) -ForegroundColor DarkGray
+    }
 }
 
 # ---------------------------------------------------------------------------
