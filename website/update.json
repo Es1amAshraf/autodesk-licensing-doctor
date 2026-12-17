@@ -1,10 +1,10 @@
 {
-  "version": "1.5.13",
-  "portableUrl": "https://adskdoctor.unlockdigital.online/downloads/AdskDoctor-v1.5.13-Portable.zip",
-  "sha256": "EEA33AF4F883AC5140D3D556EF9F1EFEDCBD95385428326C4B709E183" ,
+  "version": "1.5.14",
+  "portableUrl": "https://adskdoctor.unlockdigital.online/downloads/AdskDoctor-v1.5.14-Portable.zip",
+  "sha256": "FD5E010D3A8A3A4C5B3EED59E47CAD75F344F44D009E79005F7474247F8A3949",
   "sha256Url": "https://adskdoctor.unlockdigital.online/downloads/SHA256SUMS.txt",
   "downloadPage": "https://adskdoctor.unlockdigital.online/#download",
-  "notes": "v1.5.13: Fix Update.ps1 Protect-DirectoryAcl stripping file permissions on apply-update.ps1 (fixes self-update not applying files), plus v1.5.12 Repair.ps1 signature fix.",
+  "notes": "v1.5.14: Stop AdskAccessService/ADPClientService before Purge folder sweep, queue locked shell DLLs (e.g. AcShellExtension.dll) for deletion on reboot, and clean up Purge next-steps message.",
   "components": {
     "adls": {
       "version": "17.2.0.17154",
