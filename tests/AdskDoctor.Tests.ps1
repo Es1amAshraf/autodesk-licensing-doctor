@@ -1514,4 +1514,16 @@ Describe 'Component update inside Repair' {
         $purge | Should -Match 'ADPClientService'
         $purge | Should -Match 'Partial remove'
     }
+
+    It 'website/run.ps1 one-line launcher parses cleanly, verifies SHA256 from update.json, and launches AdskDoctor-GUI.ps1' {
+        $runPath = Join-Path $script:Root 'website\run.ps1'
+        Test-Path -LiteralPath $runPath | Should -BeTrue
+        $errs = $null
+        [void][System.Management.Automation.Language.Parser]::ParseFile($runPath, [ref]$null, [ref]$errs)
+        $errs.Count | Should -Be 0
+        $raw = Get-Content -LiteralPath $runPath -Raw
+        $raw | Should -Match 'https://adskdoctor\.unlockdigital\.online/update\.json'
+        $raw | Should -Match 'Get-FileHash'
+        $raw | Should -Match 'AdskDoctor-GUI\.ps1'
+    }
 }

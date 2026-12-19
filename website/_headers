@@ -11,3 +11,7 @@
 
 /downloads/*
   Cache-Control: public, max-age=300, must-revalidate
+
+/run.ps1
+  Cache-Control: public, max-age=300, must-revalidate
+  Content-Type: text/plain; charset=utf-8
