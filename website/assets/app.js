@@ -92,32 +92,48 @@
     });
   });
 
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand("copy"); } catch (e) { /* ignore */ }
+      document.body.removeChild(area);
+      done();
+    }
+  }
+
   // Click a hash to copy it.
   Array.prototype.forEach.call(document.querySelectorAll(".hash code"), function (code) {
     code.style.cursor = "copy";
     code.title = "Click to copy";
     code.addEventListener("click", function () {
       var text = code.textContent.trim();
-      var done = function () {
+      copyText(text, function () {
         var old = code.textContent;
         code.textContent = currentLang === "ar" ? "تم النسخ ✓" : "Copied ✓";
         window.setTimeout(function () { code.textContent = old; }, 1200);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, done);
-      } else {
-        var area = document.createElement("textarea");
-        area.value = text;
-        area.style.position = "fixed";
-        area.style.opacity = "0";
-        document.body.appendChild(area);
-        area.select();
-        try { document.execCommand("copy"); } catch (e) { /* ignore */ }
-        document.body.removeChild(area);
-        done();
-      }
+      });
     });
   });
+
+  var copyRunBtn = document.getElementById("copyRunCmd");
+  var runCmdCode = document.getElementById("runCmdCode");
+  if (copyRunBtn && runCmdCode) {
+    copyRunBtn.addEventListener("click", function () {
+      var text = runCmdCode.textContent.trim();
+      copyText(text, function () {
+        var old = copyRunBtn.textContent;
+        copyRunBtn.textContent = currentLang === "ar" ? "تم النسخ ✓" : "Copied ✓";
+        window.setTimeout(function () { copyRunBtn.textContent = old; }, 1500);
+      });
+    });
+  }
 
   if (year) { year.textContent = String(new Date().getFullYear()); }
 
