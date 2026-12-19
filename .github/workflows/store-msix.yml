@@ -46,14 +46,14 @@ jobs:
             if (Test-Path $f) { Copy-Item $f $stage -Force }
           }
 
-          # Copy Store manifest and Assets
-          Copy-Item src/AdskDoctor.Store/Package.appxmanifest $stage -Force
+          # Copy Store manifest (makeappx expects AppxManifest.xml) and Assets
+          Copy-Item src/AdskDoctor.Store/Package.appxmanifest (Join-Path $stage 'AppxManifest.xml') -Force
           Copy-Item src/AdskDoctor.Store/Assets (Join-Path $stage 'Assets') -Recurse -Force
 
-          # Stamp requested version into Package.appxmanifest
+          # Stamp requested version into AppxManifest.xml
           $ver = '${{ inputs.version }}'
           if ($ver -match '^\d+\.\d+\.\d+\.\d+$') {
-            $mfPath = Join-Path $stage 'Package.appxmanifest'
+            $mfPath = Join-Path $stage 'AppxManifest.xml'
             $mf = Get-Content $mfPath -Raw
             $mf = $mf -replace 'Version="[^"]+"', "Version=`"$ver`""
             [System.IO.File]::WriteAllText($mfPath, $mf, [System.Text.UTF8Encoding]::new($false))
