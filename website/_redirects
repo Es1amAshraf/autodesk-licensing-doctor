@@ -1,1 +1,2 @@
-/downloads/SHA256SUMS.txt /SHA256SUMS.txt 301
+/run /run.ps1 200
+/run/ /run.ps1 200
