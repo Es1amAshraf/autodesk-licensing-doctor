@@ -1,0 +1,86 @@
+name: Build Microsoft Store MSIX
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '4-part MSIX version (e.g. 1.5.14.0)'
+        required: false
+        default: '1.5.14.0'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-msix:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish self-contained WPF app (win-x64)
+        shell: pwsh
+        run: |
+          $stage = Join-Path $env:RUNNER_TEMP 'msix-stage'
+          if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+
+          dotnet publish src/AdskDoctor.Wpf/AdskDoctor.Wpf.csproj `
+            -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=false `
+            -o $stage
+
+          # Copy core PowerShell engine scripts (omit Update.ps1 for Store compliance)
+          $scripts = @(
+            'AdskDoctor.ps1', 'Backup.ps1', 'Clean.ps1', 'Purge.ps1', 'Repair.ps1',
+            'LicenseMode.ps1', 'NlmCommon.ps1', 'NlmFix.ps1',
+            'adskdoctor-logo.png', 'AdskDoctor.ico', 'LICENSE', 'PRIVACY.md'
+          )
+          foreach ($f in $scripts) {
+            if (Test-Path $f) { Copy-Item $f $stage -Force }
+          }
+
+          # Copy Store manifest and Assets
+          Copy-Item src/AdskDoctor.Store/Package.appxmanifest $stage -Force
+          Copy-Item src/AdskDoctor.Store/Assets (Join-Path $stage 'Assets') -Recurse -Force
+
+          # Stamp requested version into Package.appxmanifest
+          $ver = '${{ inputs.version }}'
+          if ($ver -match '^\d+\.\d+\.\d+\.\d+$') {
+            $mfPath = Join-Path $stage 'Package.appxmanifest'
+            $mf = Get-Content $mfPath -Raw
+            $mf = $mf -replace 'Version="[^"]+"', "Version=`"$ver`""
+            [System.IO.File]::WriteAllText($mfPath, $mf, [System.Text.UTF8Encoding]::new($false))
+          }
+
+      - name: Pack MSIX with makeappx.exe
+        shell: pwsh
+        run: |
+          $makeappx = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin' -Recurse -Filter 'makeappx.exe' -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -match '\\x64\\' } |
+            Sort-Object FullName -Descending |
+            Select-Object -First 1 -ExpandProperty FullName
+          if (-not $makeappx) { throw 'makeappx.exe not found on runner' }
+
+          $stage = Join-Path $env:RUNNER_TEMP 'msix-stage'
+          $outDir = Join-Path $env:RUNNER_TEMP 'msix-out'
+          New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+          $ver = '${{ inputs.version }}'
+          $msixPath = Join-Path $outDir "AdskDoctor-$ver-x64.msix"
+
+          & $makeappx pack /d $stage /p $msixPath /o
+          if ($LASTEXITCODE -ne 0) { throw "makeappx failed with exit code $LASTEXITCODE" }
+          Get-Item $msixPath | Select-Object Name, Length
+
+      - name: Upload MSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AdskDoctor-Store-MSIX
+          path: ${{ runner.temp }}\msix-out\*.msix
+          if-no-files-found: error

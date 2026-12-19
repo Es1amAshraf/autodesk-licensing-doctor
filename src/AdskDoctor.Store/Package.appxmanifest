@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/uap"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap rescap">
+
+  <Identity
+    Name="EslamAshraf.AdskDoctor-LicensingRepair"
+    Publisher="CN=B28F98EA-DB8B-460F-BD9A-E149BBA9072B"
+    Version="1.5.14.0"
+    ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>AdskDoctor - Licensing Repair</DisplayName>
+    <PublisherDisplayName>Eslam Ashraf</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-us" />
+    <Resource Language="ar-eg" />
+  </Resources>
+
+  <Applications>
+    <Application Id="AdskDoctor"
+      Executable="UNLOCK-DIGITAL-AdskDoctor.exe"
+      EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="AdskDoctor - Licensing Repair"
+        Description="Independent diagnostic, cleanup, and recovery toolkit for Autodesk 2020+ licensing on Windows."
+        BackgroundColor="#0F172A"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#0F172A" />
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <rescap:Capability Name="runFullTrust" />
+    <rescap:Capability Name="allowElevation" />
+  </Capabilities>
+</Package>
