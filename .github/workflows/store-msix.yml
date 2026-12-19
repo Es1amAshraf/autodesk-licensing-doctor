@@ -55,7 +55,7 @@ jobs:
           if ($ver -match '^\d+\.\d+\.\d+\.\d+$') {
             $mfPath = Join-Path $stage 'AppxManifest.xml'
             $mf = Get-Content $mfPath -Raw
-            $mf = $mf -replace 'Version="[^"]+"', "Version=`"$ver`""
+            $mf = $mf -creplace 'Version="[^"]+"', "Version=`"$ver`""
             [System.IO.File]::WriteAllText($mfPath, $mf, [System.Text.UTF8Encoding]::new($false))
           }
 
