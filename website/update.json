@@ -7,12 +7,12 @@
   "notes": "v1.5.14: Stop AdskAccessService/ADPClientService before Purge folder sweep, queue locked shell DLLs (e.g. AcShellExtension.dll) for deletion on reboot, and clean up Purge next-steps message.",
   "components": {
     "adls": {
-      "version": "17.2.0.17154",
-      "url": "https://damassets.autodesk.net/content/dam/autodesk/www/files/AdskLicensingInstaller-win-17.2.0.17154.zip"
+      "version": "17.3.0.17644",
+      "url": "https://damassets.autodesk.net/content/dam/autodesk/www/files/AdskLicensingInstaller-win-17.3.0.17644.zip"
     },
     "identityManager": {
-      "version": "1.21.1.5",
-      "url": "https://up1.autodesk.com/Windows/1.21.1.5/AdskIdentityManager-UCT-Installer.exe"
+      "version": "1.21.2.2",
+      "url": "https://up1.autodesk.com/Windows/1.21.2.2/AdskIdentityManager-UCT-Installer.exe"
     }
   }
 }

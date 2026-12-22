@@ -722,7 +722,7 @@ Describe 'v1.5.2 licensing repair (IBRAHIM case)' {
     }
 
     It 'knows the official sources (ADLS 17, AdSSO 2025, Identity UCT, WebView2)' {
-        $script:RepairSrc | Should -Match 'AdskLicensingInstaller-win-17\.1\.0\.16893\.zip'
+        $script:RepairSrc | Should -Match 'AdskLicensingInstaller-win-17\.3\.0\.17644\.zip'
         $script:RepairSrc | Should -Match 'adsso_2025_64-bit-update_installer\.zip'
         $script:RepairSrc | Should -Match 'AdskIdentityManager-UCT-Installer\.exe'
         $script:RepairSrc | Should -Match 'LinkId=2124703'
@@ -1383,10 +1383,10 @@ Describe 'In-app GitHub updater' {
 Describe 'Component update inside Repair' {
     It 'targets the latest official ADLS and Identity Manager builds with versioned download paths' {
         $repair = Get-Content -LiteralPath (Join-Path $script:Root 'Repair.ps1') -Raw
-        $repair | Should -Match "TargetAdlsVersion\s*=\s*\[version\]'17\.1\.0\.16893'"
-        $repair | Should -Match "TargetIdmVersion\s*=\s*\[version\]'1\.21\.1\.5'"
-        $repair | Should -Match 'AdskLicensingInstaller-win-17\.1\.0\.16893\.zip'
-        $repair | Should -Match '1\.21\.1\.5/AdskIdentityManager-UCT-Installer\.exe'
+        $repair | Should -Match "TargetAdlsVersion\s*=\s*\[version\]'17\.3\.0\.17644'"
+        $repair | Should -Match "TargetIdmVersion\s*=\s*\[version\]'1\.21\.2\.2'"
+        $repair | Should -Match 'AdskLicensingInstaller-win-17\.3\.0\.17644\.zip'
+        $repair | Should -Match '1\.21\.2\.2/AdskIdentityManager-UCT-Installer\.exe'
         $repair | Should -Match 'AdskIdentityManager-UCT-Installer-\$\(\$script:TargetIdmVersion\)\.exe'
     }
 
@@ -1407,9 +1407,9 @@ Describe 'Component update inside Repair' {
 
     It 'website/update.json declares valid official component feed entries and Repair validates Autodesk hosts' {
         $mf = Get-Content -LiteralPath (Join-Path $script:Root 'website\update.json') -Raw | ConvertFrom-Json
-        ([version]$mf.components.adls.version -ge [version]'17.1.0.16893') | Should -BeTrue
+        ([version]$mf.components.adls.version -ge [version]'17.3.0.17644') | Should -BeTrue
         $mf.components.adls.url | Should -Match '^https://([a-z0-9-]+\.)*autodesk\.(com|net)/'
-        $mf.components.identityManager.version | Should -Be '1.21.1.5'
+        ([version]$mf.components.identityManager.version -ge [version]'1.21.2.2') | Should -BeTrue
         $mf.components.identityManager.url | Should -Match '^https://([a-z0-9-]+\.)*autodesk\.(com|net)/'
 
         $repair = Get-Content -LiteralPath (Join-Path $script:Root 'Repair.ps1') -Raw

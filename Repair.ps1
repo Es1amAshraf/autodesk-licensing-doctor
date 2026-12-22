@@ -416,10 +416,10 @@ if ($SkipNlmFix) {
 # ---------------------------------------------------------------------------
 Section 'Component state'
 $script:InstallTimeoutMin = 20
-$script:TargetAdlsVersion = [version]'17.1.0.16893'
-$script:TargetIdmVersion  = [version]'1.21.1.5'
-$script:TargetAdlsUrl     = 'https://damassets.autodesk.net/content/dam/autodesk/www/files/AdskLicensingInstaller-win-17.1.0.16893.zip'
-$script:TargetIdmUrl      = 'https://up1.autodesk.com/Windows/1.21.1.5/AdskIdentityManager-UCT-Installer.exe'
+$script:TargetAdlsVersion = [version]'17.3.0.17644'
+$script:TargetIdmVersion  = [version]'1.21.2.2'
+$script:TargetAdlsUrl     = 'https://damassets.autodesk.net/content/dam/autodesk/www/files/AdskLicensingInstaller-win-17.3.0.17644.zip'
+$script:TargetIdmUrl      = 'https://up1.autodesk.com/Windows/1.21.2.2/AdskIdentityManager-UCT-Installer.exe'
 $script:TargetOdisUrl     = 'https://emsfs.autodesk.com/utility/odis/1/installer/latest/AdODIS-installer.exe'
 
 function Resolve-ComponentTargets {
